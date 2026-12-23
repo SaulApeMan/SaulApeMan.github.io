@@ -32,15 +32,13 @@ svg{width:1.15em;height:1.15em;flex:none}
 .sr,.skip:not(:focus){position:absolute;overflow:hidden;width:1px;height:1px;clip-path:inset(50%)}
 .skip:focus{position:fixed;z-index:5;top:10px;left:10px;background:white;color:#121824;padding:12px}
 header{background:#090e16;border-bottom:1px solid #7daed863}
-.bar,.official,nav,nav a,.hero,.insignia,.meta,.kicker,.C,.D a,.m,.n,summary,.y,.link,.k,.z,.historyTools,.patchHead,.w,.pagination,footer,footer a{display:flex;align-items:center}
+.bar,nav,nav a,.hero,.insignia,.meta,.kicker,.C,.D a,.m,.n,summary,.y,.link,.k,.z,.historyTools,.patchHead,.w,.pagination,footer,footer a{display:flex;align-items:center}
 .bar{justify-content:space-between;gap:14px;min-height:62px}
 nav{align-self:stretch;gap:clamp(19px,3vw,44px)}
 nav a{position:relative;gap:9px;color:#b1bed1;font-size:15px;font-weight:600;align-self:stretch;white-space:nowrap}
 nav a[aria-current]{color:#fff}
 nav a[aria-current] svg{color:#25bdff}
 nav a[aria-current]:after{content:"";position:absolute;bottom:-1px;height:2px;inset-inline:0;background:#11bfff;box-shadow:0 -1px 14px #00abff80}
-.official{gap:4px;color:#c1d9e8;font-size:13px;font-weight:500;white-space:nowrap}
-.official svg{color:#56c2fd;width:14px}
 .hero{position:relative;isolation:isolate;flex-direction:column;justify-content:center;height:clamp(274px,20.15vw,354px);border-bottom:1px solid #a69266;box-shadow:0 6px 26px #05070f4d;text-align:center;background:#122028}
 .hero:after,.hero:before{content:"";position:absolute;inset:0;z-index:-1}
 .hero:before{background:url("img/desktop.webp") center center/cover no-repeat}
@@ -114,8 +112,8 @@ h1{font:700 clamp(38px,3.8vw,60px)/1.13 var(--serif);letter-spacing:-1.3px;color
 .s{min-width:0;overflow-wrap:anywhere;text-wrap:pretty}
 .s b{color:#71d1ff;font-weight:600}
 .m summary:hover,.m summary:hover b,.m details[open] summary{color:#99e1ff}
-.m summary svg{color:#9db1c8}
-.m details[open] svg{transform:rotate(180deg);color:var(--blue)}
+.m summary::after{color:#9db1c8}
+.m details[open] summary::after{transform:rotate(180deg);color:var(--blue)}
 .t{margin:0 10px 15px 30px;border-left:2px solid #996f3d;background:#0a101983;padding:10px 13px;color:#c3d1e4;font-size:14px}
 .t p{margin-bottom:5px}
 .t small{font-size:12px;color:#afbdd0}
@@ -183,7 +181,6 @@ footer a{gap:7px;white-space:nowrap}
   nav{gap:17px}
   nav a{font-size:13px}
   nav a svg{display:none}
-  .official{gap:3px;font-size:clamp(12px,3.5vw,13px)}
   .hero{height:auto;min-height:215px;padding:14px var(--pad)}
   .hero:after{background:linear-gradient(180deg,#04061225 10%,#03071420 35%,#041121bb),radial-gradient(ellipse 66% 70% at 50% 65%,#070d1dba,transparent)}
   .medals{font-size:46px}
@@ -201,7 +198,7 @@ footer a{gap:7px;white-space:nowrap}
   .n{gap:2px;padding-block:12px}
   .w .n{width:66px}
   .m summary{gap:6px;font-size:15px;align-items:flex-start;line-height:1.5;padding:11px 0;min-height:56px}
-  .m summary svg{margin-top:4px;width:16px}
+  .m summary::after{margin-top:4px;width:16px}
   .t{margin:0 0 13px;padding:9px;font-size:13px}
   .L{margin-top:15px}
   .L h3{font-size:11px;letter-spacing:1.5px}
@@ -256,8 +253,8 @@ footer a{gap:7px;white-space:nowrap}
   .m .n a:hover,.m .n a[aria-current]{box-shadow:none}
   .m .n a[aria-current] .o{box-shadow:0 0 0 2px #26beff,0 0 9px #27bfff88}
   .m{gap:7px}
-  .official,.k,.link,footer a,.links a,.version .y{min-height:44px}
-  .official,.links a{min-width:44px;display:inline-flex;align-items:center;justify-content:center}
+  .k,.link,footer a,.links a,.version .y{min-height:44px}
+  .links a{min-width:44px;display:inline-flex;align-items:center;justify-content:center}
   .links{row-gap:0}
 
   .y{height:46px}
@@ -299,7 +296,6 @@ footer a{gap:7px;white-space:nowrap}
   .medals{font-size:41px}
   .insignia{margin-bottom:10px}
   .kicker{letter-spacing:1.05px}
-  .official{flex:none}
   nav a{font-size:clamp(12px,3.5vw,14px)}
   .meta{flex-wrap:wrap;justify-content:center;row-gap:3px}
 }
@@ -657,6 +653,30 @@ footer a[class^="return-"]{display:none}
   .D.extras :is(.race-all,.race-general,.race-items,.race-qol){font-size:12px;gap:4px}
 }
 
+/* One CSS chevron for all proposal summaries, including the keyboard focus ring. */
+.m summary::after{
+  content:"";flex:none;width:1.15em;height:1.15em;
+  background:
+    linear-gradient(45deg,transparent 36%,currentColor 40% 60%,transparent 64%) 32% 50% / 27% 27% no-repeat,
+    linear-gradient(-45deg,transparent 36%,currentColor 40% 60%,transparent 64%) 68% 50% / 27% 27% no-repeat;
+}
+@media(max-width:620px){.m summary::after{width:16px}}
+/* Keep keyboard focus on the disclosure arrow, clear of the explanation below. */
+.m summary:focus-visible{
+  outline:none;
+  background:linear-gradient(90deg,transparent,#139cf116);
+}
+.m summary:focus-visible::after{
+  color:#bfeeff;
+  background-color:#11314c;
+  border-radius:50%;
+  outline:2px solid #6ed7ff;
+  outline-offset:2px;
+}
+@media(max-width:355px){
+  .m summary:focus-visible::after{outline-offset:0}
+}
+
 /* Expandable remodemo notes. The portrait uses the existing author image. */
 .t.reason{
   margin:0 6px 16px 31px;padding:13px 17px 15px;
@@ -708,7 +728,7 @@ footer a[class^="return-"]{display:none}
   .members h2:after{transform:none;height:1px;background:var(--stroke);flex:1}
   .E{gap:7px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
   .E a{min-width:0;padding:7px 8px;gap:8px}
-  .E .chef{grid-column:1/-1}
+  .E .chef,.E .member:nth-child(2):last-child{grid-column:1/-1}
   .E .c{height:29px;width:29px}
   .E strong{font-size:13px}
   .E small{font-size:11px}
@@ -719,6 +739,40 @@ footer a[class^="return-"]{display:none}
 @media(max-width:370px){.E a.member{gap:5px;padding-inline:5px}.E a.member small{font-size:10px}}
 .J .choices .i.direct{display:block}
 .chosenNote:focus-visible,.chosenNote:hover{background:#112132;color:#98e1ff}
+/* Frame the supplied Discord portrait directly. The original PNG stays untouched. */
+.a.c.face-twoface{background-size:154.65% auto;background-position:38% 55%;background-repeat:no-repeat;background-color:#20252a}
+/* High Upkeep. The coin and the rim are permanent. Cyan means selected. */
+.E a.gilded{
+  --plate:linear-gradient(112deg,#4c361c 0%,#2c221b 55%,#191b25);
+  --rim:linear-gradient(120deg,#86501d 1%,#ffda79 17%,#fff5b0 25%,#ae6a1e 46%,#fdd46c 76%,#fff1a7 85%,#a16528);
+  position:relative;border:2px solid transparent;border-radius:6px;
+  background:var(--plate) padding-box,var(--rim) border-box;
+  color:#ffdf8d;box-shadow:inset 0 0 0 1px #20130c,inset 0 0 9px #f7a11a26,0 0 12px #da8d193d;
+  padding-block:7px;gap:14px;
+}
+.E .gilded small{color:#e6cfaa}
+.E .gilded strong{color:#ffdc81;text-shadow:0 1px 3px #100900}
+.E .coinFrame{display:flex;position:relative;flex:none;border-radius:50%;box-shadow:0 0 0 1px #ffd26b,0 1px 4px #0e0801}
+.E .coinFrame .c{border:1px solid #39200d}
+.E .coinFrame .coin{
+  position:absolute;bottom:-3px;right:-5px;width:17px;height:17px;border-radius:50%;
+  background-color:#291705;box-shadow:0 0 0 1px #4c2807,0 1px 4px #060609,0 0 6px #ffca577d;
+}
+.E a.gilded::after{
+  content:"";position:absolute;right:11px;top:-7px;height:10px;width:10px;pointer-events:none;
+  background:linear-gradient(#fffde6,#ffe99e);clip-path:polygon(50% 0,61% 38%,100% 50%,61% 62%,50% 100%,39% 62%,0 50%,39% 38%);
+}
+.E a.gilded:is(:hover,:focus-visible){--plate:linear-gradient(112deg,#63431e,#382a1b 65%,#28221d);color:#fff7d9}
+.E a.gilded[aria-current]{
+  --plate:linear-gradient(117deg,#453520,#242a30 53%,#122b3d);
+  box-shadow:inset 0 -3px #24c4ff,inset 0 0 0 1px #271c11,0 0 12px #e1a23647;
+}
+.E .gilded[aria-current] small{color:#d8e6f4}
+@media(max-width:760px){
+  .E a.gilded{padding-block:6px;gap:11px}
+  .E .coinFrame .coin{width:14px;height:14px;right:-4px;bottom:-2px}
+}
+@media(max-width:370px){.E a.gilded{gap:9px}}
 
 /* The static directory filters by English initial in every language. */
 .J .choices{max-height:min(65vh,490px);border:1px solid #416384;background:#0d1826;scrollbar-color:#46647d #101a28;scrollbar-width:thin}
@@ -752,7 +806,7 @@ footer a[class^="return-"]{display:none}
 
 /* Keep the title's existing type scale. Make the five insignia the focal point. */
 .bar{position:relative}
-.bar .official{margin-left:auto}
+.bar nav + .languages{border-left:0;padding-left:0}
 .languages{display:flex;align-items:center;gap:2px;border-left:1px solid #8494ae40;padding-left:13px}
 .flag{position:relative;display:grid;place-items:center;flex:none;width:38px;height:42px}
 .flag>a{position:absolute;inset:0;border-radius:4px;z-index:1}
@@ -801,7 +855,6 @@ footer a[class^="return-"]{display:none}
   .edition span,.tally small{font-size:9px}
   .bar nav{gap:13px}
   .bar nav a{font-size:13px;gap:5px}
-  .bar .official{font-size:12px}
 }
 @media(max-width:600px){
   .hero{min-height:0;height:auto;padding:62px var(--pad) 15px}
@@ -820,7 +873,6 @@ footer a[class^="return-"]{display:none}
   .bar{gap:4px;min-height:48px}
   .bar nav{gap:clamp(7px,3vw,17px)}
   .bar nav a{font-size:clamp(11px,3.4vw,14px)}
-  .bar .official{font-size:clamp(11px,3.3vw,13px)}
   .bar .languages{position:absolute;left:50%;top:calc(100% + 9px);transform:translateX(-50%);z-index:3;border:0;padding:0;gap:0;background:#07101bd1;box-shadow:0 0 12px #02051040;border-radius:4px}
   .flag{width:clamp(32px,9vw,42px);height:44px}
   .flag>b{width:22px;height:15px}
@@ -996,6 +1048,8 @@ footer a[class^="return-"]{display:none}
  .archiveBar+main .pagination :is(a,.end){padding-inline:8px}
 }
 
+.proposals:has(.F[id$="view-twoface"]:not(.initial) :target)~footer a[href="#top"]{display:none}
+.proposals:has(.F[id$="view-twoface"] :target)~footer .return-twoface{display:flex}
 .proposals:has(.F[id$="view-carson"]:not(.initial) :target)~footer a[href="#top"]{display:none}
 .proposals:has(.F[id$="view-carson"] :target)~footer .return-carson{display:flex}
 .proposals:has(.F[id$="view-grubby"]:not(.initial) :target)~footer a[href="#top"]{display:none}
@@ -1010,6 +1064,8 @@ footer a[class^="return-"]{display:none}
 .proposals:has(.F[id$="view-saul"] :target)~footer .return-saul{display:flex}
 .proposals:has(.F[id$="view-saveorcas"]:not(.initial) :target)~footer a[href="#top"]{display:none}
 .proposals:has(.F[id$="view-saveorcas"] :target)~footer .return-saveorcas{display:flex}
+.proposals:has(.F[id$="view-verbrecher"]:not(.initial) :target)~footer a[href="#top"]{display:none}
+.proposals:has(.F[id$="view-verbrecher"] :target)~footer .return-verbrecher{display:flex}
 .proposals:has(.F[id$="view-wtii"]:not(.initial) :target)~footer a[href="#top"]{display:none}
 .proposals:has(.F[id$="view-wtii"] :target)~footer .return-wtii{display:flex}
 .proposals:has(.F[id$="view-community"]:not(.initial) :target)~footer a[href="#top"]{display:none}
@@ -1259,6 +1315,72 @@ footer a[class^="return-"]{display:none}
 .B-u-76:target~.G .u-76,.B-u-76:target~.G .C-u-76{display:flex}
 .B-u-76:target~.G .A-u-76{display:block}
 .B-u-76:target~.G .n .G-u-76 .o{box-shadow:0 0 0 2px #26beff,0 0 9px #27bfff88}
+.B-u-77:target~.G .u-77,.B-u-77:target~.G .C-u-77{display:flex}
+.B-u-77:target~.G .A-u-77{display:block}
+.B-u-77:target~.G .n .G-u-77 .o{box-shadow:0 0 0 2px #26beff,0 0 9px #27bfff88}
+.B-u-78:target~.G .u-78,.B-u-78:target~.G .C-u-78{display:flex}
+.B-u-78:target~.G .A-u-78{display:block}
+.B-u-78:target~.G .n .G-u-78 .o{box-shadow:0 0 0 2px #26beff,0 0 9px #27bfff88}
+.B-u-79:target~.G .u-79,.B-u-79:target~.G .C-u-79{display:flex}
+.B-u-79:target~.G .A-u-79{display:block}
+.B-u-79:target~.G .n .G-u-79 .o{box-shadow:0 0 0 2px #26beff,0 0 9px #27bfff88}
+.B-u-80:target~.G .u-80,.B-u-80:target~.G .C-u-80{display:flex}
+.B-u-80:target~.G .A-u-80{display:block}
+.B-u-80:target~.G .n .G-u-80 .o{box-shadow:0 0 0 2px #26beff,0 0 9px #27bfff88}
+.B-u-81:target~.G .u-81,.B-u-81:target~.G .C-u-81{display:flex}
+.B-u-81:target~.G .A-u-81{display:block}
+.B-u-81:target~.G .n .G-u-81 .o{box-shadow:0 0 0 2px #26beff,0 0 9px #27bfff88}
+.B-u-82:target~.G .u-82,.B-u-82:target~.G .C-u-82{display:flex}
+.B-u-82:target~.G .A-u-82{display:block}
+.B-u-82:target~.G .n .G-u-82 .o{box-shadow:0 0 0 2px #26beff,0 0 9px #27bfff88}
+.B-u-83:target~.G .u-83,.B-u-83:target~.G .C-u-83{display:flex}
+.B-u-83:target~.G .A-u-83{display:block}
+.B-u-83:target~.G .n .G-u-83 .o{box-shadow:0 0 0 2px #26beff,0 0 9px #27bfff88}
+.B-u-84:target~.G .u-84,.B-u-84:target~.G .C-u-84{display:flex}
+.B-u-84:target~.G .A-u-84{display:block}
+.B-u-84:target~.G .n .G-u-84 .o{box-shadow:0 0 0 2px #26beff,0 0 9px #27bfff88}
+.B-u-85:target~.G .u-85,.B-u-85:target~.G .C-u-85{display:flex}
+.B-u-85:target~.G .A-u-85{display:block}
+.B-u-85:target~.G .n .G-u-85 .o{box-shadow:0 0 0 2px #26beff,0 0 9px #27bfff88}
+.B-u-86:target~.G .u-86,.B-u-86:target~.G .C-u-86{display:flex}
+.B-u-86:target~.G .A-u-86{display:block}
+.B-u-86:target~.G .n .G-u-86 .o{box-shadow:0 0 0 2px #26beff,0 0 9px #27bfff88}
+.B-u-87:target~.G .u-87,.B-u-87:target~.G .C-u-87{display:flex}
+.B-u-87:target~.G .A-u-87{display:block}
+.B-u-87:target~.G .n .G-u-87 .o{box-shadow:0 0 0 2px #26beff,0 0 9px #27bfff88}
+.B-u-88:target~.G .u-88,.B-u-88:target~.G .C-u-88{display:flex}
+.B-u-88:target~.G .A-u-88{display:block}
+.B-u-88:target~.G .n .G-u-88 .o{box-shadow:0 0 0 2px #26beff,0 0 9px #27bfff88}
+.B-u-89:target~.G .u-89,.B-u-89:target~.G .C-u-89{display:flex}
+.B-u-89:target~.G .A-u-89{display:block}
+.B-u-89:target~.G .n .G-u-89 .o{box-shadow:0 0 0 2px #26beff,0 0 9px #27bfff88}
+.B-u-90:target~.G .u-90,.B-u-90:target~.G .C-u-90{display:flex}
+.B-u-90:target~.G .A-u-90{display:block}
+.B-u-90:target~.G .n .G-u-90 .o{box-shadow:0 0 0 2px #26beff,0 0 9px #27bfff88}
+.B-u-91:target~.G .u-91,.B-u-91:target~.G .C-u-91{display:flex}
+.B-u-91:target~.G .A-u-91{display:block}
+.B-u-91:target~.G .n .G-u-91 .o{box-shadow:0 0 0 2px #26beff,0 0 9px #27bfff88}
+.B-u-92:target~.G .u-92,.B-u-92:target~.G .C-u-92{display:flex}
+.B-u-92:target~.G .A-u-92{display:block}
+.B-u-92:target~.G .n .G-u-92 .o{box-shadow:0 0 0 2px #26beff,0 0 9px #27bfff88}
+.B-u-93:target~.G .u-93,.B-u-93:target~.G .C-u-93{display:flex}
+.B-u-93:target~.G .A-u-93{display:block}
+.B-u-93:target~.G .n .G-u-93 .o{box-shadow:0 0 0 2px #26beff,0 0 9px #27bfff88}
+.B-u-94:target~.G .u-94,.B-u-94:target~.G .C-u-94{display:flex}
+.B-u-94:target~.G .A-u-94{display:block}
+.B-u-94:target~.G .n .G-u-94 .o{box-shadow:0 0 0 2px #26beff,0 0 9px #27bfff88}
+.B-u-95:target~.G .u-95,.B-u-95:target~.G .C-u-95{display:flex}
+.B-u-95:target~.G .A-u-95{display:block}
+.B-u-95:target~.G .n .G-u-95 .o{box-shadow:0 0 0 2px #26beff,0 0 9px #27bfff88}
+.B-u-96:target~.G .u-96,.B-u-96:target~.G .C-u-96{display:flex}
+.B-u-96:target~.G .A-u-96{display:block}
+.B-u-96:target~.G .n .G-u-96 .o{box-shadow:0 0 0 2px #26beff,0 0 9px #27bfff88}
+.B-u-97:target~.G .u-97,.B-u-97:target~.G .C-u-97{display:flex}
+.B-u-97:target~.G .A-u-97{display:block}
+.B-u-97:target~.G .n .G-u-97 .o{box-shadow:0 0 0 2px #26beff,0 0 9px #27bfff88}
+.B-u-98:target~.G .u-98,.B-u-98:target~.G .C-u-98{display:flex}
+.B-u-98:target~.G .A-u-98{display:block}
+.B-u-98:target~.G .n .G-u-98 .o{box-shadow:0 0 0 2px #26beff,0 0 9px #27bfff88}
 .B-t-1:target~.G .t-1,.B-t-1:target~.G .C-t-1{display:flex}
 .B-t-1:target~.G .A-t-1{display:block}
 .B-t-1:target~.G .n .G-t-1 .o{box-shadow:0 0 0 2px #26beff,0 0 9px #27bfff88}
@@ -1505,6 +1627,147 @@ footer a[class^="return-"]{display:none}
 .B-t-82:target~.G .t-82,.B-t-82:target~.G .C-t-82{display:flex}
 .B-t-82:target~.G .A-t-82{display:block}
 .B-t-82:target~.G .n .G-t-82 .o{box-shadow:0 0 0 2px #26beff,0 0 9px #27bfff88}
+.B-t-83:target~.G .t-83,.B-t-83:target~.G .C-t-83{display:flex}
+.B-t-83:target~.G .A-t-83{display:block}
+.B-t-83:target~.G .n .G-t-83 .o{box-shadow:0 0 0 2px #26beff,0 0 9px #27bfff88}
+.B-t-84:target~.G .t-84,.B-t-84:target~.G .C-t-84{display:flex}
+.B-t-84:target~.G .A-t-84{display:block}
+.B-t-84:target~.G .n .G-t-84 .o{box-shadow:0 0 0 2px #26beff,0 0 9px #27bfff88}
+.B-t-85:target~.G .t-85,.B-t-85:target~.G .C-t-85{display:flex}
+.B-t-85:target~.G .A-t-85{display:block}
+.B-t-85:target~.G .n .G-t-85 .o{box-shadow:0 0 0 2px #26beff,0 0 9px #27bfff88}
+.B-t-86:target~.G .t-86,.B-t-86:target~.G .C-t-86{display:flex}
+.B-t-86:target~.G .A-t-86{display:block}
+.B-t-86:target~.G .n .G-t-86 .o{box-shadow:0 0 0 2px #26beff,0 0 9px #27bfff88}
+.B-t-87:target~.G .t-87,.B-t-87:target~.G .C-t-87{display:flex}
+.B-t-87:target~.G .A-t-87{display:block}
+.B-t-87:target~.G .n .G-t-87 .o{box-shadow:0 0 0 2px #26beff,0 0 9px #27bfff88}
+.B-t-88:target~.G .t-88,.B-t-88:target~.G .C-t-88{display:flex}
+.B-t-88:target~.G .A-t-88{display:block}
+.B-t-88:target~.G .n .G-t-88 .o{box-shadow:0 0 0 2px #26beff,0 0 9px #27bfff88}
+.B-t-89:target~.G .t-89,.B-t-89:target~.G .C-t-89{display:flex}
+.B-t-89:target~.G .A-t-89{display:block}
+.B-t-89:target~.G .n .G-t-89 .o{box-shadow:0 0 0 2px #26beff,0 0 9px #27bfff88}
+.B-t-90:target~.G .t-90,.B-t-90:target~.G .C-t-90{display:flex}
+.B-t-90:target~.G .A-t-90{display:block}
+.B-t-90:target~.G .n .G-t-90 .o{box-shadow:0 0 0 2px #26beff,0 0 9px #27bfff88}
+.B-t-91:target~.G .t-91,.B-t-91:target~.G .C-t-91{display:flex}
+.B-t-91:target~.G .A-t-91{display:block}
+.B-t-91:target~.G .n .G-t-91 .o{box-shadow:0 0 0 2px #26beff,0 0 9px #27bfff88}
+.B-t-92:target~.G .t-92,.B-t-92:target~.G .C-t-92{display:flex}
+.B-t-92:target~.G .A-t-92{display:block}
+.B-t-92:target~.G .n .G-t-92 .o{box-shadow:0 0 0 2px #26beff,0 0 9px #27bfff88}
+.B-t-93:target~.G .t-93,.B-t-93:target~.G .C-t-93{display:flex}
+.B-t-93:target~.G .A-t-93{display:block}
+.B-t-93:target~.G .n .G-t-93 .o{box-shadow:0 0 0 2px #26beff,0 0 9px #27bfff88}
+.B-t-94:target~.G .t-94,.B-t-94:target~.G .C-t-94{display:flex}
+.B-t-94:target~.G .A-t-94{display:block}
+.B-t-94:target~.G .n .G-t-94 .o{box-shadow:0 0 0 2px #26beff,0 0 9px #27bfff88}
+.B-t-95:target~.G .t-95,.B-t-95:target~.G .C-t-95{display:flex}
+.B-t-95:target~.G .A-t-95{display:block}
+.B-t-95:target~.G .n .G-t-95 .o{box-shadow:0 0 0 2px #26beff,0 0 9px #27bfff88}
+.B-t-96:target~.G .t-96,.B-t-96:target~.G .C-t-96{display:flex}
+.B-t-96:target~.G .A-t-96{display:block}
+.B-t-96:target~.G .n .G-t-96 .o{box-shadow:0 0 0 2px #26beff,0 0 9px #27bfff88}
+.B-t-97:target~.G .t-97,.B-t-97:target~.G .C-t-97{display:flex}
+.B-t-97:target~.G .A-t-97{display:block}
+.B-t-97:target~.G .n .G-t-97 .o{box-shadow:0 0 0 2px #26beff,0 0 9px #27bfff88}
+.B-t-98:target~.G .t-98,.B-t-98:target~.G .C-t-98{display:flex}
+.B-t-98:target~.G .A-t-98{display:block}
+.B-t-98:target~.G .n .G-t-98 .o{box-shadow:0 0 0 2px #26beff,0 0 9px #27bfff88}
+.B-t-99:target~.G .t-99,.B-t-99:target~.G .C-t-99{display:flex}
+.B-t-99:target~.G .A-t-99{display:block}
+.B-t-99:target~.G .n .G-t-99 .o{box-shadow:0 0 0 2px #26beff,0 0 9px #27bfff88}
+.B-t-100:target~.G .t-100,.B-t-100:target~.G .C-t-100{display:flex}
+.B-t-100:target~.G .A-t-100{display:block}
+.B-t-100:target~.G .n .G-t-100 .o{box-shadow:0 0 0 2px #26beff,0 0 9px #27bfff88}
+.B-t-101:target~.G .t-101,.B-t-101:target~.G .C-t-101{display:flex}
+.B-t-101:target~.G .A-t-101{display:block}
+.B-t-101:target~.G .n .G-t-101 .o{box-shadow:0 0 0 2px #26beff,0 0 9px #27bfff88}
+.B-t-102:target~.G .t-102,.B-t-102:target~.G .C-t-102{display:flex}
+.B-t-102:target~.G .A-t-102{display:block}
+.B-t-102:target~.G .n .G-t-102 .o{box-shadow:0 0 0 2px #26beff,0 0 9px #27bfff88}
+.B-t-103:target~.G .t-103,.B-t-103:target~.G .C-t-103{display:flex}
+.B-t-103:target~.G .A-t-103{display:block}
+.B-t-103:target~.G .n .G-t-103 .o{box-shadow:0 0 0 2px #26beff,0 0 9px #27bfff88}
+.B-t-104:target~.G .t-104,.B-t-104:target~.G .C-t-104{display:flex}
+.B-t-104:target~.G .A-t-104{display:block}
+.B-t-104:target~.G .n .G-t-104 .o{box-shadow:0 0 0 2px #26beff,0 0 9px #27bfff88}
+.B-t-105:target~.G .t-105,.B-t-105:target~.G .C-t-105{display:flex}
+.B-t-105:target~.G .A-t-105{display:block}
+.B-t-105:target~.G .n .G-t-105 .o{box-shadow:0 0 0 2px #26beff,0 0 9px #27bfff88}
+.B-t-106:target~.G .t-106,.B-t-106:target~.G .C-t-106{display:flex}
+.B-t-106:target~.G .A-t-106{display:block}
+.B-t-106:target~.G .n .G-t-106 .o{box-shadow:0 0 0 2px #26beff,0 0 9px #27bfff88}
+.B-t-107:target~.G .t-107,.B-t-107:target~.G .C-t-107{display:flex}
+.B-t-107:target~.G .A-t-107{display:block}
+.B-t-107:target~.G .n .G-t-107 .o{box-shadow:0 0 0 2px #26beff,0 0 9px #27bfff88}
+.B-t-108:target~.G .t-108,.B-t-108:target~.G .C-t-108{display:flex}
+.B-t-108:target~.G .A-t-108{display:block}
+.B-t-108:target~.G .n .G-t-108 .o{box-shadow:0 0 0 2px #26beff,0 0 9px #27bfff88}
+.B-t-109:target~.G .t-109,.B-t-109:target~.G .C-t-109{display:flex}
+.B-t-109:target~.G .A-t-109{display:block}
+.B-t-109:target~.G .n .G-t-109 .o{box-shadow:0 0 0 2px #26beff,0 0 9px #27bfff88}
+.B-t-110:target~.G .t-110,.B-t-110:target~.G .C-t-110{display:flex}
+.B-t-110:target~.G .A-t-110{display:block}
+.B-t-110:target~.G .n .G-t-110 .o{box-shadow:0 0 0 2px #26beff,0 0 9px #27bfff88}
+.B-t-111:target~.G .t-111,.B-t-111:target~.G .C-t-111{display:flex}
+.B-t-111:target~.G .A-t-111{display:block}
+.B-t-111:target~.G .n .G-t-111 .o{box-shadow:0 0 0 2px #26beff,0 0 9px #27bfff88}
+.B-t-112:target~.G .t-112,.B-t-112:target~.G .C-t-112{display:flex}
+.B-t-112:target~.G .A-t-112{display:block}
+.B-t-112:target~.G .n .G-t-112 .o{box-shadow:0 0 0 2px #26beff,0 0 9px #27bfff88}
+.B-t-113:target~.G .t-113,.B-t-113:target~.G .C-t-113{display:flex}
+.B-t-113:target~.G .A-t-113{display:block}
+.B-t-113:target~.G .n .G-t-113 .o{box-shadow:0 0 0 2px #26beff,0 0 9px #27bfff88}
+.B-t-114:target~.G .t-114,.B-t-114:target~.G .C-t-114{display:flex}
+.B-t-114:target~.G .A-t-114{display:block}
+.B-t-114:target~.G .n .G-t-114 .o{box-shadow:0 0 0 2px #26beff,0 0 9px #27bfff88}
+.B-t-115:target~.G .t-115,.B-t-115:target~.G .C-t-115{display:flex}
+.B-t-115:target~.G .A-t-115{display:block}
+.B-t-115:target~.G .n .G-t-115 .o{box-shadow:0 0 0 2px #26beff,0 0 9px #27bfff88}
+.B-t-116:target~.G .t-116,.B-t-116:target~.G .C-t-116{display:flex}
+.B-t-116:target~.G .A-t-116{display:block}
+.B-t-116:target~.G .n .G-t-116 .o{box-shadow:0 0 0 2px #26beff,0 0 9px #27bfff88}
+.B-t-117:target~.G .t-117,.B-t-117:target~.G .C-t-117{display:flex}
+.B-t-117:target~.G .A-t-117{display:block}
+.B-t-117:target~.G .n .G-t-117 .o{box-shadow:0 0 0 2px #26beff,0 0 9px #27bfff88}
+.B-t-118:target~.G .t-118,.B-t-118:target~.G .C-t-118{display:flex}
+.B-t-118:target~.G .A-t-118{display:block}
+.B-t-118:target~.G .n .G-t-118 .o{box-shadow:0 0 0 2px #26beff,0 0 9px #27bfff88}
+.B-t-119:target~.G .t-119,.B-t-119:target~.G .C-t-119{display:flex}
+.B-t-119:target~.G .A-t-119{display:block}
+.B-t-119:target~.G .n .G-t-119 .o{box-shadow:0 0 0 2px #26beff,0 0 9px #27bfff88}
+.B-t-120:target~.G .t-120,.B-t-120:target~.G .C-t-120{display:flex}
+.B-t-120:target~.G .A-t-120{display:block}
+.B-t-120:target~.G .n .G-t-120 .o{box-shadow:0 0 0 2px #26beff,0 0 9px #27bfff88}
+.B-t-121:target~.G .t-121,.B-t-121:target~.G .C-t-121{display:flex}
+.B-t-121:target~.G .A-t-121{display:block}
+.B-t-121:target~.G .n .G-t-121 .o{box-shadow:0 0 0 2px #26beff,0 0 9px #27bfff88}
+.B-t-122:target~.G .t-122,.B-t-122:target~.G .C-t-122{display:flex}
+.B-t-122:target~.G .A-t-122{display:block}
+.B-t-122:target~.G .n .G-t-122 .o{box-shadow:0 0 0 2px #26beff,0 0 9px #27bfff88}
+.B-t-123:target~.G .t-123,.B-t-123:target~.G .C-t-123{display:flex}
+.B-t-123:target~.G .A-t-123{display:block}
+.B-t-123:target~.G .n .G-t-123 .o{box-shadow:0 0 0 2px #26beff,0 0 9px #27bfff88}
+.B-t-124:target~.G .t-124,.B-t-124:target~.G .C-t-124{display:flex}
+.B-t-124:target~.G .A-t-124{display:block}
+.B-t-124:target~.G .n .G-t-124 .o{box-shadow:0 0 0 2px #26beff,0 0 9px #27bfff88}
+.B-t-125:target~.G .t-125,.B-t-125:target~.G .C-t-125{display:flex}
+.B-t-125:target~.G .A-t-125{display:block}
+.B-t-125:target~.G .n .G-t-125 .o{box-shadow:0 0 0 2px #26beff,0 0 9px #27bfff88}
+.B-t-126:target~.G .t-126,.B-t-126:target~.G .C-t-126{display:flex}
+.B-t-126:target~.G .A-t-126{display:block}
+.B-t-126:target~.G .n .G-t-126 .o{box-shadow:0 0 0 2px #26beff,0 0 9px #27bfff88}
+.B-t-127:target~.G .t-127,.B-t-127:target~.G .C-t-127{display:flex}
+.B-t-127:target~.G .A-t-127{display:block}
+.B-t-127:target~.G .n .G-t-127 .o{box-shadow:0 0 0 2px #26beff,0 0 9px #27bfff88}
+.B-t-128:target~.G .t-128,.B-t-128:target~.G .C-t-128{display:flex}
+.B-t-128:target~.G .A-t-128{display:block}
+.B-t-128:target~.G .n .G-t-128 .o{box-shadow:0 0 0 2px #26beff,0 0 9px #27bfff88}
+.B-t-129:target~.G .t-129,.B-t-129:target~.G .C-t-129{display:flex}
+.B-t-129:target~.G .A-t-129{display:block}
+.B-t-129:target~.G .n .G-t-129 .o{box-shadow:0 0 0 2px #26beff,0 0 9px #27bfff88}
 .B-unit-1:target~.G .D-1,.B-unit-1:target~.G .C-unit-1{display:flex}
 .B-unit-1:target~.G .A-unit-1{display:block}
 .B-unit-2:target~.G .D-2,.B-unit-2:target~.G .C-unit-2{display:flex}
@@ -2475,6 +2738,8 @@ footer a[class^="return-"]{display:none}
 .a551{background-image:url("img/icon-551.png")}
 @supports (mask-image:linear-gradient(black,white)){.a.a551{background-image:linear-gradient(#1b2835,#070e15);border:1px solid #48586b}.a.a551::before{content:"";display:block;width:100%;height:100%;background:conic-gradient(from 0deg at 50% 54%,#ed5247 60deg,#ffce4d 60deg 180deg,#7ed558 180deg 300deg,#ed5247 300deg);mask:url("img/icon-551.png") 50% 5%/60% auto no-repeat,url("img/icon-551.png") 5% 90%/60% auto no-repeat,url("img/icon-551.png") 95% 90%/60% auto no-repeat}}
 .a563{background-image:url("img/saveorcas.png")}
+.a571{background-image:url("img/2face.png")}
+.a572{background-image:url("img/verbrecher.png")}
 .a.a10,.a.a11,.a.a12,.a.a13,.a.a15,.a.a17,.a.a19,.a.a21,.a.a24,.a.a26,.a.a27,.a.a28,.a.a30,.a.a34,.a.a36,.a.a37,.a.a38,.a.a44,.a.a46,.a.a48,.a.a50,.a.a51,.a.a60,.a.a61,.a.a63,.a.a64,.a.a65,.a.a66,.a.a70,.a.a73,.a.a77,.a.a79,.a.a80,.a.a82,.a.a83,.a.a85,.a.a86,.a.a87,.a.a89,.a.a92,.a.a96,.a.a104,.a.a105,.a.a107,.a.a108,.a.a109,.a.a111,.a.a113,.a.a114,.a.a115,.a.a116,.a.a117,.a.a119,.a.a120,.a.a122,.a.a123,.a.a125,.a.a136,.a.a140,.a.a141,.a.a142,.a.a143,.a.a144,.a.a145{background-image:url("img/icons-64-1.webp");background-size:875.000000% 875.000000%}
 .a.a10{background-position:0.6048387% 0.6048387%}
 .a.a11{background-position:14.7177419% 0.6048387%}
@@ -2865,31 +3130,38 @@ footer a[class^="return-"]{display:none}
 .a.a524{background-position:71.1693548% 99.3951613%}
 .a.a525{background-position:85.2822581% 99.3951613%}
 .a.a526{background-position:99.3951613% 99.3951613%}
-.a.a528,.a.a529,.a.a530,.a.a531,.a.a534,.a.a535,.a.a536,.a.a537,.a.a538,.a.a539,.a.a541,.a.a542,.a.a543,.a.a544,.a.a546,.a.a547,.a.a548,.a.a549,.a.a550,.a.a552,.a.a553,.a.a554,.a.a556,.a.a557{background-image:url("img/icons-64-7.webp");background-size:875.000000% 328.125000%}
-.a.a528{background-position:0.6048387% 2.0547945%}
-.a.a529{background-position:14.7177419% 2.0547945%}
-.a.a530{background-position:28.8306452% 2.0547945%}
-.a.a531{background-position:42.9435484% 2.0547945%}
-.a.a534{background-position:57.0564516% 2.0547945%}
-.a.a535{background-position:71.1693548% 2.0547945%}
-.a.a536{background-position:85.2822581% 2.0547945%}
-.a.a537{background-position:99.3951613% 2.0547945%}
-.a.a538{background-position:0.6048387% 50.0000000%}
-.a.a539{background-position:14.7177419% 50.0000000%}
-.a.a541{background-position:28.8306452% 50.0000000%}
-.a.a542{background-position:42.9435484% 50.0000000%}
-.a.a543{background-position:57.0564516% 50.0000000%}
-.a.a544{background-position:71.1693548% 50.0000000%}
-.a.a546{background-position:85.2822581% 50.0000000%}
-.a.a547{background-position:99.3951613% 50.0000000%}
-.a.a548{background-position:0.6048387% 97.9452055%}
-.a.a549{background-position:14.7177419% 97.9452055%}
-.a.a550{background-position:28.8306452% 97.9452055%}
-.a.a552{background-position:42.9435484% 97.9452055%}
-.a.a553{background-position:57.0564516% 97.9452055%}
-.a.a554{background-position:71.1693548% 97.9452055%}
-.a.a556{background-position:85.2822581% 97.9452055%}
-.a.a557{background-position:99.3951613% 97.9452055%}
+.a.a528,.a.a529,.a.a530,.a.a531,.a.a534,.a.a535,.a.a536,.a.a537,.a.a538,.a.a539,.a.a541,.a.a542,.a.a543,.a.a544,.a.a546,.a.a547,.a.a548,.a.a549,.a.a550,.a.a552,.a.a553,.a.a554,.a.a556,.a.a557,.a.a564,.a.a565,.a.a566,.a.a567,.a.a568,.a.a569,.a.a570{background-image:url("img/icons-64-7.webp");background-size:875.000000% 437.500000%}
+.a.a528{background-position:0.6048387% 1.3888889%}
+.a.a529{background-position:14.7177419% 1.3888889%}
+.a.a530{background-position:28.8306452% 1.3888889%}
+.a.a531{background-position:42.9435484% 1.3888889%}
+.a.a534{background-position:57.0564516% 1.3888889%}
+.a.a535{background-position:71.1693548% 1.3888889%}
+.a.a536{background-position:85.2822581% 1.3888889%}
+.a.a537{background-position:99.3951613% 1.3888889%}
+.a.a538{background-position:0.6048387% 33.7962963%}
+.a.a539{background-position:14.7177419% 33.7962963%}
+.a.a541{background-position:28.8306452% 33.7962963%}
+.a.a542{background-position:42.9435484% 33.7962963%}
+.a.a543{background-position:57.0564516% 33.7962963%}
+.a.a544{background-position:71.1693548% 33.7962963%}
+.a.a546{background-position:85.2822581% 33.7962963%}
+.a.a547{background-position:99.3951613% 33.7962963%}
+.a.a548{background-position:0.6048387% 66.2037037%}
+.a.a549{background-position:14.7177419% 66.2037037%}
+.a.a550{background-position:28.8306452% 66.2037037%}
+.a.a552{background-position:42.9435484% 66.2037037%}
+.a.a553{background-position:57.0564516% 66.2037037%}
+.a.a554{background-position:71.1693548% 66.2037037%}
+.a.a556{background-position:85.2822581% 66.2037037%}
+.a.a557{background-position:99.3951613% 66.2037037%}
+.a.a564{background-position:0.6048387% 98.6111111%}
+.a.a565{background-position:14.7177419% 98.6111111%}
+.a.a566{background-position:28.8306452% 98.6111111%}
+.a.a567{background-position:42.9435484% 98.6111111%}
+.a.a568{background-position:57.0564516% 98.6111111%}
+.a.a569{background-position:71.1693548% 98.6111111%}
+.a.a570{background-position:85.2822581% 98.6111111%}
 .a.a14,.a.a16,.a.a18,.a.a20,.a.a22,.a.a25,.a.a29,.a.a31,.a.a33,.a.a35,.a.a39,.a.a43,.a.a45,.a.a47,.a.a49,.a.a52,.a.a53,.a.a54,.a.a55,.a.a57,.a.a62,.a.a67,.a.a68,.a.a69,.a.a71,.a.a75,.a.a76,.a.a78,.a.a81,.a.a84,.a.a88,.a.a90,.a.a91,.a.a93,.a.a94,.a.a95,.a.a97,.a.a98,.a.a99,.a.a100,.a.a101,.a.a103,.a.a106,.a.a110,.a.a112,.a.a118,.a.a121,.a.a124,.a.a126,.a.a127,.a.a128,.a.a129,.a.a130,.a.a131,.a.a132,.a.a133,.a.a134,.a.a491,.a.a492,.a.a493,.a.a494,.a.a532{background-image:url("img/icons-128-1.webp");background-size:837.500000% 837.500000%}
 .a.a14{background-position:0.3177966% 0.3177966%}
 .a.a16{background-position:14.5127119% 0.3177966%}
@@ -2998,12 +3270,14 @@ footer a[class^="return-"]{display:none}
 .a.a527{background-position:71.0743802% 98.1132075%}
 .a.a533{background-position:85.1239669% 98.1132075%}
 /* language links */
+:is(:is(body:not(.book),.chapter):has(.F[id$="view-twoface"] :target),:is(body:not(.book),.chapter):has(.F[id$="view-twoface"].initial):not(:has(.F :target))) .flag a:first-of-type{display:none}:is(:is(body:not(.book),.chapter):has(.F[id$="view-twoface"] :target),:is(body:not(.book),.chapter):has(.F[id$="view-twoface"].initial):not(:has(.F :target))) .flag .on-twoface{display:block}
 :is(:is(body:not(.book),.chapter):has(.F[id$="view-carson"] :target),:is(body:not(.book),.chapter):has(.F[id$="view-carson"].initial):not(:has(.F :target))) .flag a:first-of-type{display:none}:is(:is(body:not(.book),.chapter):has(.F[id$="view-carson"] :target),:is(body:not(.book),.chapter):has(.F[id$="view-carson"].initial):not(:has(.F :target))) .flag .on-carson{display:block}
 :is(:is(body:not(.book),.chapter):has(.F[id$="view-grubby"] :target),:is(body:not(.book),.chapter):has(.F[id$="view-grubby"].initial):not(:has(.F :target))) .flag a:first-of-type{display:none}:is(:is(body:not(.book),.chapter):has(.F[id$="view-grubby"] :target),:is(body:not(.book),.chapter):has(.F[id$="view-grubby"].initial):not(:has(.F :target))) .flag .on-grubby{display:block}
 :is(:is(body:not(.book),.chapter):has(.F[id$="view-lawliet"] :target),:is(body:not(.book),.chapter):has(.F[id$="view-lawliet"].initial):not(:has(.F :target))) .flag a:first-of-type{display:none}:is(:is(body:not(.book),.chapter):has(.F[id$="view-lawliet"] :target),:is(body:not(.book),.chapter):has(.F[id$="view-lawliet"].initial):not(:has(.F :target))) .flag .on-lawliet{display:block}
 :is(:is(body:not(.book),.chapter):has(.F[id$="view-neo"] :target),:is(body:not(.book),.chapter):has(.F[id$="view-neo"].initial):not(:has(.F :target))) .flag a:first-of-type{display:none}:is(:is(body:not(.book),.chapter):has(.F[id$="view-neo"] :target),:is(body:not(.book),.chapter):has(.F[id$="view-neo"].initial):not(:has(.F :target))) .flag .on-neo{display:block}
 :is(:is(body:not(.book),.chapter):has(.F[id$="view-saul"] :target),:is(body:not(.book),.chapter):has(.F[id$="view-saul"].initial):not(:has(.F :target))) .flag a:first-of-type{display:none}:is(:is(body:not(.book),.chapter):has(.F[id$="view-saul"] :target),:is(body:not(.book),.chapter):has(.F[id$="view-saul"].initial):not(:has(.F :target))) .flag .on-saul{display:block}
 :is(:is(body:not(.book),.chapter):has(.F[id$="view-saveorcas"] :target),:is(body:not(.book),.chapter):has(.F[id$="view-saveorcas"].initial):not(:has(.F :target))) .flag a:first-of-type{display:none}:is(:is(body:not(.book),.chapter):has(.F[id$="view-saveorcas"] :target),:is(body:not(.book),.chapter):has(.F[id$="view-saveorcas"].initial):not(:has(.F :target))) .flag .on-saveorcas{display:block}
+:is(:is(body:not(.book),.chapter):has(.F[id$="view-verbrecher"] :target),:is(body:not(.book),.chapter):has(.F[id$="view-verbrecher"].initial):not(:has(.F :target))) .flag a:first-of-type{display:none}:is(:is(body:not(.book),.chapter):has(.F[id$="view-verbrecher"] :target),:is(body:not(.book),.chapter):has(.F[id$="view-verbrecher"].initial):not(:has(.F :target))) .flag .on-verbrecher{display:block}
 :is(:is(body:not(.book),.chapter):has(.F[id$="view-wtii"] :target),:is(body:not(.book),.chapter):has(.F[id$="view-wtii"].initial):not(:has(.F :target))) .flag a:first-of-type{display:none}:is(:is(body:not(.book),.chapter):has(.F[id$="view-wtii"] :target),:is(body:not(.book),.chapter):has(.F[id$="view-wtii"].initial):not(:has(.F :target))) .flag .on-wtii{display:block}
 :is(:is(body:not(.book),.chapter):has(.F[id$="view-community"] :target),:is(body:not(.book),.chapter):has(.F[id$="view-community"].initial):not(:has(.F :target))) .flag a:first-of-type{display:none}:is(:is(body:not(.book),.chapter):has(.F[id$="view-community"] :target),:is(body:not(.book),.chapter):has(.F[id$="view-community"].initial):not(:has(.F :target))) .flag .on-community{display:block}
 
@@ -3022,9 +3296,7 @@ footer a[class^="return-"]{display:none}
 .book>.v0:is(:target,:has(:target))~footer .v0,.book:not(:has(>.chapter:not(.start):target,>.chapter:not(.start) :target)) footer .v0{display:block}
 .book>.v1:is(:target,:has(:target))~footer .v1{display:block}
 .book>.v2:is(:target,:has(:target))~footer .v2{display:block}
-.book>.v3:is(:target,:has(:target))~footer .v3{display:block}
-.book>.v4:is(:target,:has(:target))~footer .v4{display:block}
-.book>.v5:is(:target,:has(:target))~footer .v5{display:block}
+.book .chapter:has(.F[id$="view-twoface"]:not(.initial) :target)~footer .returns .return-twoface{display:flex}
 .book .chapter:has(.F[id$="view-carson"]:not(.initial) :target)~footer .returns .return-carson{display:flex}
 .book .chapter:has(.F[id$="view-grubby"]:not(.initial) :target)~footer .returns .return-grubby{display:flex}
 .book .chapter:has(.F[id$="view-lawliet"]:not(.initial) :target)~footer .returns .return-lawliet{display:flex}
@@ -3032,5 +3304,6 @@ footer a[class^="return-"]{display:none}
 .book .chapter:has(.F[id$="view-remo"]:not(.initial) :target)~footer .returns .return-remo{display:flex}
 .book .chapter:has(.F[id$="view-saul"]:not(.initial) :target)~footer .returns .return-saul{display:flex}
 .book .chapter:has(.F[id$="view-saveorcas"]:not(.initial) :target)~footer .returns .return-saveorcas{display:flex}
+.book .chapter:has(.F[id$="view-verbrecher"]:not(.initial) :target)~footer .returns .return-verbrecher{display:flex}
 .book .chapter:has(.F[id$="view-wtii"]:not(.initial) :target)~footer .returns .return-wtii{display:flex}
 .book .chapter:has(.F[id$="view-community"]:not(.initial) :target)~footer .returns .return-community{display:flex}
