@@ -1611,10 +1611,6 @@ footer a[class^="return-"]{display:none}
 .B-u-113:target~.G .A-u-113{display:block}
 .B-u-113:target~.G .flip:not(:has(.C-u-113)){display:none}
 .B-u-113:target~.G .n .G-u-113 .o{box-shadow:0 0 0 2px #26beff,0 0 9px #27bfff88}
-.B-u-114:target~.G .u-114,.B-u-114:target~.G .C-u-114{display:flex}
-.B-u-114:target~.G .A-u-114{display:block}
-.B-u-114:target~.G .flip:not(:has(.C-u-114)){display:none}
-.B-u-114:target~.G .n .G-u-114 .o{box-shadow:0 0 0 2px #26beff,0 0 9px #27bfff88}
 .B-t-1:target~.G .t-1,.B-t-1:target~.G .C-t-1{display:flex}
 .B-t-1:target~.G .A-t-1{display:block}
 .B-t-1:target~.G .flip:not(:has(.C-t-1)){display:none}
@@ -2255,14 +2251,6 @@ footer a[class^="return-"]{display:none}
 .B-t-160:target~.G .A-t-160{display:block}
 .B-t-160:target~.G .flip:not(:has(.C-t-160)){display:none}
 .B-t-160:target~.G .n .G-t-160 .o{box-shadow:0 0 0 2px #26beff,0 0 9px #27bfff88}
-.B-t-161:target~.G .t-161,.B-t-161:target~.G .C-t-161{display:flex}
-.B-t-161:target~.G .A-t-161{display:block}
-.B-t-161:target~.G .flip:not(:has(.C-t-161)){display:none}
-.B-t-161:target~.G .n .G-t-161 .o{box-shadow:0 0 0 2px #26beff,0 0 9px #27bfff88}
-.B-t-162:target~.G .t-162,.B-t-162:target~.G .C-t-162{display:flex}
-.B-t-162:target~.G .A-t-162{display:block}
-.B-t-162:target~.G .flip:not(:has(.C-t-162)){display:none}
-.B-t-162:target~.G .n .G-t-162 .o{box-shadow:0 0 0 2px #26beff,0 0 9px #27bfff88}
 .B-unit-1:target~.G .D-1,.B-unit-1:target~.G .C-unit-1{display:flex}
 .B-unit-1:target~.G .A-unit-1{display:block}
 .B-unit-2:target~.G .D-2,.B-unit-2:target~.G .C-unit-2{display:flex}
@@ -3625,7 +3613,7 @@ footer a[class^="return-"]{display:none}
 .a.a524{background-position:71.1693548% 99.3951613%}
 .a.a525{background-position:85.2822581% 99.3951613%}
 .a.a526{background-position:99.3951613% 99.3951613%}
-.a.a528,.a.a529,.a.a530,.a.a531,.a.a534,.a.a535,.a.a536,.a.a537,.a.a538,.a.a539,.a.a541,.a.a542,.a.a543,.a.a544,.a.a546,.a.a547,.a.a548,.a.a549,.a.a550,.a.a552,.a.a553,.a.a554,.a.a556,.a.a557,.a.a564,.a.a565,.a.a566,.a.a567,.a.a568,.a.a569,.a.a570,.a.a573,.a.a574,.a.a575,.a.a576{background-image:url("img/icons-64-7.webp");background-size:875.000000% 546.875000%}
+.a.a528,.a.a529,.a.a530,.a.a531,.a.a534,.a.a535,.a.a536,.a.a537,.a.a538,.a.a539,.a.a541,.a.a542,.a.a543,.a.a544,.a.a546,.a.a547,.a.a548,.a.a549,.a.a550,.a.a552,.a.a553,.a.a554,.a.a556,.a.a557,.a.a564,.a.a565,.a.a566,.a.a567,.a.a569,.a.a570,.a.a573,.a.a574,.a.a575,.a.a576{background-image:url("img/icons-64-7.webp");background-size:875.000000% 546.875000%}
 .a.a528{background-position:0.6048387% 1.0489510%}
 .a.a529{background-position:14.7177419% 1.0489510%}
 .a.a530{background-position:28.8306452% 1.0489510%}
@@ -3654,13 +3642,12 @@ footer a[class^="return-"]{display:none}
 .a.a565{background-position:14.7177419% 74.4755245%}
 .a.a566{background-position:28.8306452% 74.4755245%}
 .a.a567{background-position:42.9435484% 74.4755245%}
-.a.a568{background-position:57.0564516% 74.4755245%}
-.a.a569{background-position:71.1693548% 74.4755245%}
-.a.a570{background-position:85.2822581% 74.4755245%}
-.a.a573{background-position:99.3951613% 74.4755245%}
-.a.a574{background-position:0.6048387% 98.9510490%}
-.a.a575{background-position:14.7177419% 98.9510490%}
-.a.a576{background-position:28.8306452% 98.9510490%}
+.a.a569{background-position:57.0564516% 74.4755245%}
+.a.a570{background-position:71.1693548% 74.4755245%}
+.a.a573{background-position:85.2822581% 74.4755245%}
+.a.a574{background-position:99.3951613% 74.4755245%}
+.a.a575{background-position:0.6048387% 98.9510490%}
+.a.a576{background-position:14.7177419% 98.9510490%}
 .a.a14,.a.a16,.a.a18,.a.a20,.a.a22,.a.a25,.a.a29,.a.a31,.a.a33,.a.a35,.a.a39,.a.a43,.a.a45,.a.a47,.a.a49,.a.a52,.a.a53,.a.a54,.a.a55,.a.a57,.a.a62,.a.a67,.a.a68,.a.a69,.a.a71,.a.a75,.a.a76,.a.a78,.a.a81,.a.a84,.a.a88,.a.a90,.a.a91,.a.a93,.a.a94,.a.a95,.a.a97,.a.a98,.a.a99,.a.a100,.a.a101,.a.a103,.a.a106,.a.a110,.a.a112,.a.a118,.a.a121,.a.a124,.a.a126,.a.a127,.a.a128,.a.a129,.a.a130,.a.a131,.a.a132,.a.a133,.a.a134,.a.a491,.a.a492,.a.a493,.a.a494,.a.a532{background-image:url("img/icons-128-1.webp");background-size:837.500000% 837.500000%}
 .a.a14{background-position:0.3177966% 0.3177966%}
 .a.a16{background-position:14.5127119% 0.3177966%}
