@@ -608,15 +608,15 @@ footer a[class^="return-"]{display:none}
 .signature .c.face-twoface{max-width:90px}
 .a.face-kari{background-size:cover;background-position:center}
 @media(min-width:851px) and (min-height:731px),(min-width:1500px){
-  .signature .c.face-kari,.signature .c.face-verbrecher{
+  .signature .c:is(.face-kari,.face-kiezel,.face-mavericklotus),.signature .c.face-verbrecher{
     position:relative;width:80px;border:15px solid #142336;
     background-clip:content-box;background-origin:content-box
   }
-  .signature .c.face-kari:after,.signature .c.face-verbrecher:after{
+  .signature .c:is(.face-kari,.face-kiezel,.face-mavericklotus):after,.signature .c.face-verbrecher:after{
     content:"";position:absolute;inset:-1px;border-radius:50%;
     box-shadow:0 0 0 1px #e6c481,0 0 0 4px #0e1723,0 0 0 5px #756142,0 0 0 11px #1c344b,0 0 0 12px #38516a
   }
-  .signature .c.face-kari:before,.signature .c.face-verbrecher:before{
+  .signature .c:is(.face-kari,.face-kiezel,.face-mavericklotus):before,.signature .c.face-verbrecher:before{
     content:"";position:absolute;left:calc(50% - 2px);top:-10px;
     width:4px;height:4px;background:#ffdd97;transform:rotate(45deg);
     box-shadow:47px 47px #ffdd97,47px 0 #c19555,0 47px #c19555;z-index:1
@@ -839,22 +839,14 @@ footer a[class^="return-"]{display:none}
 /* Community profiles. Let the collective name wrap between words. */
 .groupMenu .ribbon.r-fans>.Q{flex:1 1 0;min-width:0}
 .groupMenu .r-fans .O strong{white-space:normal;line-height:1.16;text-wrap:balance}
-@media(min-width:1111px){
-  .groupMenu .ribbon.r-fans>.Q:has(.face-uddiscord){flex-grow:1.3;max-width:none;padding-inline:9px}
-  .groupMenu .ribbon.r-fans>.Q:has(.face-kari){flex-grow:.83}
-}
-@media(max-width:1110px){
-  .groupMenu .ribbon.r-fans{display:grid;grid-template-columns:repeat(7,minmax(0,1fr))}
-  .groupMenu .ribbon.r-fans>.Q{flex-direction:column;gap:6px;min-height:92px;padding:8px 1px;max-width:none;justify-content:flex-start}
-  .groupMenu .r-fans .O{text-align:center;gap:2px}
-  .groupMenu .r-fans .Q:has(.face-uddiscord) .O{max-width:100%;padding-inline:7px;grid-template-columns:minmax(0,1fr)}
-  .groupMenu .r-fans .O strong{font-size:clamp(12px,1.8vw,15px);letter-spacing:-.25px}
-}
-@media(max-width:700px){
-  .groupMenu .ribbon.r-fans{grid-template-columns:repeat(12,minmax(0,1fr))}
-  .groupMenu .ribbon.r-fans>.Q{grid-column:span 3}
-  .groupMenu .ribbon.r-fans>.Q:nth-child(n+5){grid-column:span 4}
-  .groupMenu .ribbon.r-fans>.Q:nth-child(5):before{display:none}
+.groupMenu .ribbon.r-fans{display:grid;grid-template-columns:repeat(9,minmax(0,1fr))}
+.groupMenu .ribbon.r-fans>.Q{flex-direction:column;gap:6px;min-height:92px;padding:8px 1px;max-width:none;justify-content:flex-start}
+.groupMenu .r-fans .O{text-align:center;gap:2px}
+.groupMenu .r-fans .Q:has(.face-uddiscord) .O{max-width:100%;padding-inline:1px;grid-template-columns:minmax(0,1fr)}
+.groupMenu .r-fans .O strong{font-size:clamp(12px,1.35vw,15px);letter-spacing:-.25px}
+@media(max-width:920px){
+  .groupMenu .ribbon.r-fans{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .groupMenu .ribbon.r-fans>.Q:nth-child(3n+1):before{display:none}
   .groupMenu .r-fans .O strong{font-size:clamp(12px,3.3vw,15px)}
 }
 @media(max-width:420px){
@@ -874,7 +866,7 @@ footer a[class^="return-"]{display:none}
   box-shadow:0 0 0 1px #e1b665,0 0 0 2px #19140e,0 2px 6px #0009
 }
 .groupMenu .Q:is(:hover,:focus-visible) .advisorBadge{box-shadow:0 0 0 1px #ffda84,0 0 8px #f4bc5480}
-@media(max-width:1110px){
+@media(max-width:1219px){
   .groupMenu .O strong:has(>.advisorBadge){justify-content:center;gap:5px}
   .groupMenu .advisorBadge{width:20px;height:20px;margin-block:-1px}
 }
@@ -978,6 +970,44 @@ body:has(.pitch:target,.pitch>.pitchAlias:target,.quizChoices a:target) :is(head
 }
 .rankRow:nth-child(3) i{background-position-y:-187px}
 .rankRow:nth-child(4) i{background-position-y:-247px}
+/* Only the hidden quiz cycles through layouts. Pause the same clock through retries. */
+.pitch:has(.quizChoices){animation:dealAnswers 2.328s step-end infinite}
+.pitch:has(.quizChoices):not(:target,:has(>.pitchAlias:target),:has(.quizChoices a:target)){
+  display:block;position:fixed;visibility:hidden;pointer-events:none;width:0;height:0;overflow:hidden
+}
+.pitch:has(.quizChoices):not(:target,:has(>.pitchAlias:target),:has(.quizChoices a:target))>*{display:none}
+.pitch:has(.quizChoices):is(:target,:has(>.pitchAlias:target),:has(.quizChoices a:target)){animation-play-state:paused}
+.quizChoices{reading-flow:grid-rows}
+.quizChoices a:nth-child(1){order:var(--q0,0)}
+.quizChoices a:nth-child(2){order:var(--q1,1)}
+.quizChoices a:nth-child(3){order:var(--q2,2)}
+.quizChoices a:nth-child(4){order:var(--q3,3)}
+@keyframes dealAnswers{
+  0.0%{--q0:0;--q1:2;--q2:1;--q3:3}
+  4.1667%{--q0:0;--q1:1;--q2:3;--q3:2}
+  8.3333%{--q0:1;--q1:2;--q2:0;--q3:3}
+  12.5%{--q0:0;--q1:1;--q2:2;--q3:3}
+  16.6667%{--q0:1;--q1:3;--q2:0;--q3:2}
+  20.8333%{--q0:0;--q1:3;--q2:2;--q3:1}
+  25.0%{--q0:0;--q1:3;--q2:1;--q3:2}
+  29.1667%{--q0:0;--q1:2;--q2:3;--q3:1}
+  33.3333%{--q0:1;--q1:0;--q2:2;--q3:3}
+  37.5%{--q0:2;--q1:1;--q2:0;--q3:3}
+  41.6667%{--q0:1;--q1:0;--q2:3;--q3:2}
+  45.8333%{--q0:2;--q1:0;--q2:1;--q3:3}
+  50.0%{--q0:1;--q1:2;--q2:3;--q3:0}
+  54.1667%{--q0:1;--q1:3;--q2:2;--q3:0}
+  58.3333%{--q0:2;--q1:3;--q2:1;--q3:0}
+  62.5%{--q0:2;--q1:3;--q2:0;--q3:1}
+  66.6667%{--q0:3;--q1:0;--q2:1;--q3:2}
+  70.8333%{--q0:2;--q1:0;--q2:3;--q3:1}
+  75.0%{--q0:3;--q1:0;--q2:2;--q3:1}
+  79.1667%{--q0:3;--q1:1;--q2:0;--q3:2}
+  83.3333%{--q0:3;--q1:1;--q2:2;--q3:0}
+  87.5%{--q0:3;--q1:2;--q2:1;--q3:0}
+  91.6667%{--q0:3;--q1:2;--q2:0;--q3:1}
+  95.8333%{--q0:2;--q1:1;--q2:3;--q3:0}
+}
 .quizChoices{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:17px 0 13px}
 .quizChoices a{display:grid;place-items:center;position:relative;isolation:isolate;overflow:hidden;min-height:54px;border:1px solid #5587af;border-radius:4px;
   background:linear-gradient(#204569,#142f4b);box-shadow:inset 0 0 0 2px #101e2d,inset 0 3px 1px #7294b480,0 2px 6px #0005;
@@ -1397,10 +1427,14 @@ body:has(.pitch:target,.pitch>.pitchAlias:target,.quizChoices a:target) :is(head
 .proposals:has(.F[id$="view-grubby"] :target)~footer .return-grubby{display:flex}
 .proposals:has(.F[id$="view-kari"]:not(.initial) :target)~footer a[href="#top"]{display:none}
 .proposals:has(.F[id$="view-kari"] :target)~footer .return-kari{display:flex}
+.proposals:has(.F[id$="view-kiezel"]:not(.initial) :target)~footer a[href="#top"]{display:none}
+.proposals:has(.F[id$="view-kiezel"] :target)~footer .return-kiezel{display:flex}
 .proposals:has(.F[id$="view-lawliet"]:not(.initial) :target)~footer a[href="#top"]{display:none}
 .proposals:has(.F[id$="view-lawliet"] :target)~footer .return-lawliet{display:flex}
 .proposals:has(.F[id$="view-maras"]:not(.initial) :target)~footer a[href="#top"]{display:none}
 .proposals:has(.F[id$="view-maras"] :target)~footer .return-maras{display:flex}
+.proposals:has(.F[id$="view-mavericklotus"]:not(.initial) :target)~footer a[href="#top"]{display:none}
+.proposals:has(.F[id$="view-mavericklotus"] :target)~footer .return-mavericklotus{display:flex}
 .proposals:has(.F[id$="view-neo"]:not(.initial) :target)~footer a[href="#top"]{display:none}
 .proposals:has(.F[id$="view-neo"] :target)~footer .return-neo{display:flex}
 .proposals:has(.F[id$="view-remo"]:not(.initial) :target)~footer a[href="#top"]{display:none}
@@ -2088,6 +2122,38 @@ body:has(.pitch:target,.pitch>.pitchAlias:target,.quizChoices a:target) :is(head
 .SM:target~.G .KM{display:block}
 .SM:target~.G .flip:not(:has(.bM)){display:none}
 .SM:target~.G .n .lM .o{box-shadow:0 0 0 2px #26beff,0 0 9px #27bfff88}
+.SN:target~.G .CN,.SN:target~.G .bN{display:flex}
+.SN:target~.G .KN{display:block}
+.SN:target~.G .flip:not(:has(.bN)){display:none}
+.SN:target~.G .n .lN .o{box-shadow:0 0 0 2px #26beff,0 0 9px #27bfff88}
+.SO:target~.G .CO,.SO:target~.G .bO{display:flex}
+.SO:target~.G .KO{display:block}
+.SO:target~.G .flip:not(:has(.bO)){display:none}
+.SO:target~.G .n .lO .o{box-shadow:0 0 0 2px #26beff,0 0 9px #27bfff88}
+.SP:target~.G .CP,.SP:target~.G .bP{display:flex}
+.SP:target~.G .KP{display:block}
+.SP:target~.G .flip:not(:has(.bP)){display:none}
+.SP:target~.G .n .lP .o{box-shadow:0 0 0 2px #26beff,0 0 9px #27bfff88}
+.SQ:target~.G .CQ,.SQ:target~.G .bQ{display:flex}
+.SQ:target~.G .KQ{display:block}
+.SQ:target~.G .flip:not(:has(.bQ)){display:none}
+.SQ:target~.G .n .lQ .o{box-shadow:0 0 0 2px #26beff,0 0 9px #27bfff88}
+.SR:target~.G .CR,.SR:target~.G .bR{display:flex}
+.SR:target~.G .KR{display:block}
+.SR:target~.G .flip:not(:has(.bR)){display:none}
+.SR:target~.G .n .lR .o{box-shadow:0 0 0 2px #26beff,0 0 9px #27bfff88}
+.SS:target~.G .CS,.SS:target~.G .bS{display:flex}
+.SS:target~.G .KS{display:block}
+.SS:target~.G .flip:not(:has(.bS)){display:none}
+.SS:target~.G .n .lS .o{box-shadow:0 0 0 2px #26beff,0 0 9px #27bfff88}
+.ST:target~.G .CT,.ST:target~.G .bT{display:flex}
+.ST:target~.G .KT{display:block}
+.ST:target~.G .flip:not(:has(.bT)){display:none}
+.ST:target~.G .n .lT .o{box-shadow:0 0 0 2px #26beff,0 0 9px #27bfff88}
+.SU:target~.G .CU,.SU:target~.G .bU{display:flex}
+.SU:target~.G .KU{display:block}
+.SU:target~.G .flip:not(:has(.bU)){display:none}
+.SU:target~.G .n .lU .o{box-shadow:0 0 0 2px #26beff,0 0 9px #27bfff88}
 .Ua:target~.G .Ea,.Ua:target~.G .da{display:flex}
 .Ua:target~.G .Ma{display:block}
 .Ua:target~.G .flip:not(:has(.da)){display:none}
@@ -3108,6 +3174,158 @@ body:has(.pitch:target,.pitch>.pitchAlias:target,.quizChoices a:target) :is(head
 .B-t-255:target~.G .A-t-255{display:block}
 .B-t-255:target~.G .flip:not(:has(.C-t-255)){display:none}
 .B-t-255:target~.G .n .G-t-255 .o{box-shadow:0 0 0 2px #26beff,0 0 9px #27bfff88}
+.B-t-256:target~.G .t-256,.B-t-256:target~.G .C-t-256{display:flex}
+.B-t-256:target~.G .A-t-256{display:block}
+.B-t-256:target~.G .flip:not(:has(.C-t-256)){display:none}
+.B-t-256:target~.G .n .G-t-256 .o{box-shadow:0 0 0 2px #26beff,0 0 9px #27bfff88}
+.B-t-257:target~.G .t-257,.B-t-257:target~.G .C-t-257{display:flex}
+.B-t-257:target~.G .A-t-257{display:block}
+.B-t-257:target~.G .flip:not(:has(.C-t-257)){display:none}
+.B-t-257:target~.G .n .G-t-257 .o{box-shadow:0 0 0 2px #26beff,0 0 9px #27bfff88}
+.B-t-258:target~.G .t-258,.B-t-258:target~.G .C-t-258{display:flex}
+.B-t-258:target~.G .A-t-258{display:block}
+.B-t-258:target~.G .flip:not(:has(.C-t-258)){display:none}
+.B-t-258:target~.G .n .G-t-258 .o{box-shadow:0 0 0 2px #26beff,0 0 9px #27bfff88}
+.B-t-259:target~.G .t-259,.B-t-259:target~.G .C-t-259{display:flex}
+.B-t-259:target~.G .A-t-259{display:block}
+.B-t-259:target~.G .flip:not(:has(.C-t-259)){display:none}
+.B-t-259:target~.G .n .G-t-259 .o{box-shadow:0 0 0 2px #26beff,0 0 9px #27bfff88}
+.B-t-260:target~.G .t-260,.B-t-260:target~.G .C-t-260{display:flex}
+.B-t-260:target~.G .A-t-260{display:block}
+.B-t-260:target~.G .flip:not(:has(.C-t-260)){display:none}
+.B-t-260:target~.G .n .G-t-260 .o{box-shadow:0 0 0 2px #26beff,0 0 9px #27bfff88}
+.B-t-261:target~.G .t-261,.B-t-261:target~.G .C-t-261{display:flex}
+.B-t-261:target~.G .A-t-261{display:block}
+.B-t-261:target~.G .flip:not(:has(.C-t-261)){display:none}
+.B-t-261:target~.G .n .G-t-261 .o{box-shadow:0 0 0 2px #26beff,0 0 9px #27bfff88}
+.B-t-262:target~.G .t-262,.B-t-262:target~.G .C-t-262{display:flex}
+.B-t-262:target~.G .A-t-262{display:block}
+.B-t-262:target~.G .flip:not(:has(.C-t-262)){display:none}
+.B-t-262:target~.G .n .G-t-262 .o{box-shadow:0 0 0 2px #26beff,0 0 9px #27bfff88}
+.B-t-263:target~.G .t-263,.B-t-263:target~.G .C-t-263{display:flex}
+.B-t-263:target~.G .A-t-263{display:block}
+.B-t-263:target~.G .flip:not(:has(.C-t-263)){display:none}
+.B-t-263:target~.G .n .G-t-263 .o{box-shadow:0 0 0 2px #26beff,0 0 9px #27bfff88}
+.B-t-264:target~.G .t-264,.B-t-264:target~.G .C-t-264{display:flex}
+.B-t-264:target~.G .A-t-264{display:block}
+.B-t-264:target~.G .flip:not(:has(.C-t-264)){display:none}
+.B-t-264:target~.G .n .G-t-264 .o{box-shadow:0 0 0 2px #26beff,0 0 9px #27bfff88}
+.B-t-265:target~.G .t-265,.B-t-265:target~.G .C-t-265{display:flex}
+.B-t-265:target~.G .A-t-265{display:block}
+.B-t-265:target~.G .flip:not(:has(.C-t-265)){display:none}
+.B-t-265:target~.G .n .G-t-265 .o{box-shadow:0 0 0 2px #26beff,0 0 9px #27bfff88}
+.B-t-266:target~.G .t-266,.B-t-266:target~.G .C-t-266{display:flex}
+.B-t-266:target~.G .A-t-266{display:block}
+.B-t-266:target~.G .flip:not(:has(.C-t-266)){display:none}
+.B-t-266:target~.G .n .G-t-266 .o{box-shadow:0 0 0 2px #26beff,0 0 9px #27bfff88}
+.B-t-267:target~.G .t-267,.B-t-267:target~.G .C-t-267{display:flex}
+.B-t-267:target~.G .A-t-267{display:block}
+.B-t-267:target~.G .flip:not(:has(.C-t-267)){display:none}
+.B-t-267:target~.G .n .G-t-267 .o{box-shadow:0 0 0 2px #26beff,0 0 9px #27bfff88}
+.B-t-268:target~.G .t-268,.B-t-268:target~.G .C-t-268{display:flex}
+.B-t-268:target~.G .A-t-268{display:block}
+.B-t-268:target~.G .flip:not(:has(.C-t-268)){display:none}
+.B-t-268:target~.G .n .G-t-268 .o{box-shadow:0 0 0 2px #26beff,0 0 9px #27bfff88}
+.B-t-269:target~.G .t-269,.B-t-269:target~.G .C-t-269{display:flex}
+.B-t-269:target~.G .A-t-269{display:block}
+.B-t-269:target~.G .flip:not(:has(.C-t-269)){display:none}
+.B-t-269:target~.G .n .G-t-269 .o{box-shadow:0 0 0 2px #26beff,0 0 9px #27bfff88}
+.B-t-270:target~.G .t-270,.B-t-270:target~.G .C-t-270{display:flex}
+.B-t-270:target~.G .A-t-270{display:block}
+.B-t-270:target~.G .flip:not(:has(.C-t-270)){display:none}
+.B-t-270:target~.G .n .G-t-270 .o{box-shadow:0 0 0 2px #26beff,0 0 9px #27bfff88}
+.B-t-271:target~.G .t-271,.B-t-271:target~.G .C-t-271{display:flex}
+.B-t-271:target~.G .A-t-271{display:block}
+.B-t-271:target~.G .flip:not(:has(.C-t-271)){display:none}
+.B-t-271:target~.G .n .G-t-271 .o{box-shadow:0 0 0 2px #26beff,0 0 9px #27bfff88}
+.B-t-272:target~.G .t-272,.B-t-272:target~.G .C-t-272{display:flex}
+.B-t-272:target~.G .A-t-272{display:block}
+.B-t-272:target~.G .flip:not(:has(.C-t-272)){display:none}
+.B-t-272:target~.G .n .G-t-272 .o{box-shadow:0 0 0 2px #26beff,0 0 9px #27bfff88}
+.B-t-273:target~.G .t-273,.B-t-273:target~.G .C-t-273{display:flex}
+.B-t-273:target~.G .A-t-273{display:block}
+.B-t-273:target~.G .flip:not(:has(.C-t-273)){display:none}
+.B-t-273:target~.G .n .G-t-273 .o{box-shadow:0 0 0 2px #26beff,0 0 9px #27bfff88}
+.B-t-274:target~.G .t-274,.B-t-274:target~.G .C-t-274{display:flex}
+.B-t-274:target~.G .A-t-274{display:block}
+.B-t-274:target~.G .flip:not(:has(.C-t-274)){display:none}
+.B-t-274:target~.G .n .G-t-274 .o{box-shadow:0 0 0 2px #26beff,0 0 9px #27bfff88}
+.B-t-275:target~.G .t-275,.B-t-275:target~.G .C-t-275{display:flex}
+.B-t-275:target~.G .A-t-275{display:block}
+.B-t-275:target~.G .flip:not(:has(.C-t-275)){display:none}
+.B-t-275:target~.G .n .G-t-275 .o{box-shadow:0 0 0 2px #26beff,0 0 9px #27bfff88}
+.B-t-276:target~.G .t-276,.B-t-276:target~.G .C-t-276{display:flex}
+.B-t-276:target~.G .A-t-276{display:block}
+.B-t-276:target~.G .flip:not(:has(.C-t-276)){display:none}
+.B-t-276:target~.G .n .G-t-276 .o{box-shadow:0 0 0 2px #26beff,0 0 9px #27bfff88}
+.B-t-277:target~.G .t-277,.B-t-277:target~.G .C-t-277{display:flex}
+.B-t-277:target~.G .A-t-277{display:block}
+.B-t-277:target~.G .flip:not(:has(.C-t-277)){display:none}
+.B-t-277:target~.G .n .G-t-277 .o{box-shadow:0 0 0 2px #26beff,0 0 9px #27bfff88}
+.B-t-278:target~.G .t-278,.B-t-278:target~.G .C-t-278{display:flex}
+.B-t-278:target~.G .A-t-278{display:block}
+.B-t-278:target~.G .flip:not(:has(.C-t-278)){display:none}
+.B-t-278:target~.G .n .G-t-278 .o{box-shadow:0 0 0 2px #26beff,0 0 9px #27bfff88}
+.B-t-279:target~.G .t-279,.B-t-279:target~.G .C-t-279{display:flex}
+.B-t-279:target~.G .A-t-279{display:block}
+.B-t-279:target~.G .flip:not(:has(.C-t-279)){display:none}
+.B-t-279:target~.G .n .G-t-279 .o{box-shadow:0 0 0 2px #26beff,0 0 9px #27bfff88}
+.B-t-280:target~.G .t-280,.B-t-280:target~.G .C-t-280{display:flex}
+.B-t-280:target~.G .A-t-280{display:block}
+.B-t-280:target~.G .flip:not(:has(.C-t-280)){display:none}
+.B-t-280:target~.G .n .G-t-280 .o{box-shadow:0 0 0 2px #26beff,0 0 9px #27bfff88}
+.B-t-281:target~.G .t-281,.B-t-281:target~.G .C-t-281{display:flex}
+.B-t-281:target~.G .A-t-281{display:block}
+.B-t-281:target~.G .flip:not(:has(.C-t-281)){display:none}
+.B-t-281:target~.G .n .G-t-281 .o{box-shadow:0 0 0 2px #26beff,0 0 9px #27bfff88}
+.B-t-282:target~.G .t-282,.B-t-282:target~.G .C-t-282{display:flex}
+.B-t-282:target~.G .A-t-282{display:block}
+.B-t-282:target~.G .flip:not(:has(.C-t-282)){display:none}
+.B-t-282:target~.G .n .G-t-282 .o{box-shadow:0 0 0 2px #26beff,0 0 9px #27bfff88}
+.B-t-283:target~.G .t-283,.B-t-283:target~.G .C-t-283{display:flex}
+.B-t-283:target~.G .A-t-283{display:block}
+.B-t-283:target~.G .flip:not(:has(.C-t-283)){display:none}
+.B-t-283:target~.G .n .G-t-283 .o{box-shadow:0 0 0 2px #26beff,0 0 9px #27bfff88}
+.B-t-284:target~.G .t-284,.B-t-284:target~.G .C-t-284{display:flex}
+.B-t-284:target~.G .A-t-284{display:block}
+.B-t-284:target~.G .flip:not(:has(.C-t-284)){display:none}
+.B-t-284:target~.G .n .G-t-284 .o{box-shadow:0 0 0 2px #26beff,0 0 9px #27bfff88}
+.B-t-285:target~.G .t-285,.B-t-285:target~.G .C-t-285{display:flex}
+.B-t-285:target~.G .A-t-285{display:block}
+.B-t-285:target~.G .flip:not(:has(.C-t-285)){display:none}
+.B-t-285:target~.G .n .G-t-285 .o{box-shadow:0 0 0 2px #26beff,0 0 9px #27bfff88}
+.B-t-286:target~.G .t-286,.B-t-286:target~.G .C-t-286{display:flex}
+.B-t-286:target~.G .A-t-286{display:block}
+.B-t-286:target~.G .flip:not(:has(.C-t-286)){display:none}
+.B-t-286:target~.G .n .G-t-286 .o{box-shadow:0 0 0 2px #26beff,0 0 9px #27bfff88}
+.B-t-287:target~.G .t-287,.B-t-287:target~.G .C-t-287{display:flex}
+.B-t-287:target~.G .A-t-287{display:block}
+.B-t-287:target~.G .flip:not(:has(.C-t-287)){display:none}
+.B-t-287:target~.G .n .G-t-287 .o{box-shadow:0 0 0 2px #26beff,0 0 9px #27bfff88}
+.B-t-288:target~.G .t-288,.B-t-288:target~.G .C-t-288{display:flex}
+.B-t-288:target~.G .A-t-288{display:block}
+.B-t-288:target~.G .flip:not(:has(.C-t-288)){display:none}
+.B-t-288:target~.G .n .G-t-288 .o{box-shadow:0 0 0 2px #26beff,0 0 9px #27bfff88}
+.B-t-289:target~.G .t-289,.B-t-289:target~.G .C-t-289{display:flex}
+.B-t-289:target~.G .A-t-289{display:block}
+.B-t-289:target~.G .flip:not(:has(.C-t-289)){display:none}
+.B-t-289:target~.G .n .G-t-289 .o{box-shadow:0 0 0 2px #26beff,0 0 9px #27bfff88}
+.B-t-290:target~.G .t-290,.B-t-290:target~.G .C-t-290{display:flex}
+.B-t-290:target~.G .A-t-290{display:block}
+.B-t-290:target~.G .flip:not(:has(.C-t-290)){display:none}
+.B-t-290:target~.G .n .G-t-290 .o{box-shadow:0 0 0 2px #26beff,0 0 9px #27bfff88}
+.B-t-291:target~.G .t-291,.B-t-291:target~.G .C-t-291{display:flex}
+.B-t-291:target~.G .A-t-291{display:block}
+.B-t-291:target~.G .flip:not(:has(.C-t-291)){display:none}
+.B-t-291:target~.G .n .G-t-291 .o{box-shadow:0 0 0 2px #26beff,0 0 9px #27bfff88}
+.B-t-292:target~.G .t-292,.B-t-292:target~.G .C-t-292{display:flex}
+.B-t-292:target~.G .A-t-292{display:block}
+.B-t-292:target~.G .flip:not(:has(.C-t-292)){display:none}
+.B-t-292:target~.G .n .G-t-292 .o{box-shadow:0 0 0 2px #26beff,0 0 9px #27bfff88}
+.B-t-293:target~.G .t-293,.B-t-293:target~.G .C-t-293{display:flex}
+.B-t-293:target~.G .A-t-293{display:block}
+.B-t-293:target~.G .flip:not(:has(.C-t-293)){display:none}
+.B-t-293:target~.G .n .G-t-293 .o{box-shadow:0 0 0 2px #26beff,0 0 9px #27bfff88}
 .B-unit-1:target~.G .D-1,.B-unit-1:target~.G .C-unit-1{display:flex}
 .B-unit-1:target~.G .A-unit-1{display:block}
 .B-unit-2:target~.G .D-2,.B-unit-2:target~.G .C-unit-2{display:flex}
@@ -4082,6 +4300,8 @@ body:has(.pitch:target,.pitch>.pitchAlias:target,.quizChoices a:target) :is(head
 .a572{background-image:url("img/verbrecher.png")}
 .a587{background-image:url("img/maras.png")}
 .a590{background-image:url("img/kari.png")}
+.a595{background-image:url("img/kiezel.png")}
+.a598{background-image:url("img/mavericklotus.png")}
 .a.a10,.a.a11,.a.a12,.a.a13,.a.a15,.a.a17,.a.a19,.a.a21,.a.a24,.a.a26,.a.a27,.a.a28,.a.a30,.a.a34,.a.a36,.a.a37,.a.a38,.a.a44,.a.a46,.a.a48,.a.a50,.a.a51,.a.a60,.a.a61,.a.a63,.a.a64,.a.a65,.a.a66,.a.a70,.a.a73,.a.a77,.a.a79,.a.a80,.a.a82,.a.a83,.a.a85,.a.a86,.a.a87,.a.a89,.a.a92,.a.a96,.a.a104,.a.a105,.a.a107,.a.a108,.a.a109,.a.a111,.a.a113,.a.a114,.a.a115,.a.a116,.a.a117,.a.a119,.a.a120,.a.a122,.a.a123,.a.a125,.a.a136,.a.a140,.a.a141,.a.a142,.a.a143,.a.a144,.a.a145,.a.a146,.a.a147,.a.a152,.a.a153,.a.a154,.a.a155,.a.a157,.a.a158,.a.a159,.a.a160,.a.a161,.a.a162,.a.a163,.a.a164,.a.a165,.a.a166{background-image:url("img/icons-64-1.webp");background-size:875.000000% 1093.750000%}
 .a.a10{background-position:0.6048387% 0.4716981%}
 .a.a11{background-position:14.7177419% 0.4716981%}
@@ -4487,7 +4707,7 @@ body:has(.pitch:target,.pitch>.pitchAlias:target,.quizChoices a:target) :is(head
 .a.a544{background-position:71.1693548% 99.5283019%}
 .a.a546{background-position:85.2822581% 99.5283019%}
 .a.a547{background-position:99.3951613% 99.5283019%}
-.a.a548,.a.a549,.a.a550,.a.a552,.a.a553,.a.a554,.a.a556,.a.a557,.a.a564,.a.a565,.a.a566,.a.a567,.a.a569,.a.a570,.a.a573,.a.a574,.a.a575,.a.a576,.a.a577,.a.a578,.a.a579,.a.a580,.a.a581,.a.a582,.a.a583,.a.a584,.a.a585,.a.a586,.a.a588,.a.a589,.a.a591,.a.a592,.a.a593,.m summary::before{background-image:url("img/icons-64-6.webp");background-size:875.000000% 546.875000%}
+.a.a548,.a.a549,.a.a550,.a.a552,.a.a553,.a.a554,.a.a556,.a.a557,.a.a564,.a.a565,.a.a566,.a.a567,.a.a569,.a.a570,.a.a573,.a.a574,.a.a575,.a.a576,.a.a577,.a.a578,.a.a579,.a.a580,.a.a581,.a.a582,.a.a583,.a.a584,.a.a585,.a.a586,.a.a588,.a.a589,.a.a591,.a.a592,.a.a593,.a.a596,.a.a597,.a.a602,.m summary::before{background-image:url("img/icons-64-6.webp");background-size:875.000000% 546.875000%}
 .a.a548{background-position:0.6048387% 1.0489510%}
 .a.a549{background-position:14.7177419% 1.0489510%}
 .a.a550{background-position:28.8306452% 1.0489510%}
@@ -4521,7 +4741,10 @@ body:has(.pitch:target,.pitch>.pitchAlias:target,.quizChoices a:target) :is(head
 .a.a591{background-position:85.2822581% 74.4755245%}
 .a.a592{background-position:99.3951613% 74.4755245%}
 .a.a593{background-position:0.6048387% 98.9510490%}
-.m summary::before{background-position:14.7177419% 98.9510490%}
+.a.a596{background-position:14.7177419% 98.9510490%}
+.a.a597{background-position:28.8306452% 98.9510490%}
+.a.a602{background-position:42.9435484% 98.9510490%}
+.m summary::before{background-position:57.0564516% 98.9510490%}
 .a.a14,.a.a16,.a.a18,.a.a20,.a.a22,.a.a25,.a.a29,.a.a31,.a.a33,.a.a35,.a.a39,.a.a43,.a.a45,.a.a47,.a.a49,.a.a52,.a.a53,.a.a54,.a.a55,.a.a57,.a.a62,.a.a67,.a.a68,.a.a69,.a.a71,.a.a75,.a.a76,.a.a78,.a.a81,.a.a84,.a.a88,.a.a90,.a.a91,.a.a93,.a.a94,.a.a95,.a.a97,.a.a98,.a.a99,.a.a100,.a.a101,.a.a103,.a.a106,.a.a110,.a.a112,.a.a118,.a.a121,.a.a124,.a.a126,.a.a127,.a.a128,.a.a129,.a.a130,.a.a131,.a.a132,.a.a133,.a.a134,.a.a491,.a.a492,.a.a493,.a.a494,.a.a532{background-image:url("img/icons-128-1.webp");background-size:837.500000% 837.500000%}
 .a.a14{background-position:0.3177966% 0.3177966%}
 .a.a16{background-position:14.5127119% 0.3177966%}
@@ -4597,39 +4820,42 @@ body:has(.pitch:target,.pitch>.pitchAlias:target,.quizChoices a:target) :is(head
 .a.a560{background-position:0.7042254% 95.4545455%}
 .a.a561{background-position:14.7887324% 95.4545455%}
 .a.a562{background-position:28.8732394% 95.4545455%}
-.a.a149,.a.a150,.a.a151,.a.a156,.a.a172,.a.a180,.a.a188,.a.a197,.a.a243,.a.a246,.a.a251,.a.a257,.a.a290,.a.a293,.a.a294,.a.a295,.a.a296,.a.a297,.a.a330,.a.a338,.a.a339,.a.a380,.a.a382,.a.a402,.a.a410,.a.a454,.a.a469,.a.a488,.a.a523,.a.a527,.a.a533,.a.a594{background-image:url("img/icons-45-1.webp");background-size:906.666667% 453.333333%}
-.a.a149{background-position:0.8264463% 1.8867925%}
-.a.a150{background-position:14.8760331% 1.8867925%}
-.a.a151{background-position:28.9256198% 1.8867925%}
-.a.a156{background-position:42.9752066% 1.8867925%}
-.a.a172{background-position:57.0247934% 1.8867925%}
-.a.a180{background-position:71.0743802% 1.8867925%}
-.a.a188{background-position:85.1239669% 1.8867925%}
-.a.a197{background-position:99.1735537% 1.8867925%}
-.a.a243{background-position:0.8264463% 33.9622642%}
-.a.a246{background-position:14.8760331% 33.9622642%}
-.a.a251{background-position:28.9256198% 33.9622642%}
-.a.a257{background-position:42.9752066% 33.9622642%}
-.a.a290{background-position:57.0247934% 33.9622642%}
-.a.a293{background-position:71.0743802% 33.9622642%}
-.a.a294{background-position:85.1239669% 33.9622642%}
-.a.a295{background-position:99.1735537% 33.9622642%}
-.a.a296{background-position:0.8264463% 66.0377358%}
-.a.a297{background-position:14.8760331% 66.0377358%}
-.a.a330{background-position:28.9256198% 66.0377358%}
-.a.a338{background-position:42.9752066% 66.0377358%}
-.a.a339{background-position:57.0247934% 66.0377358%}
-.a.a380{background-position:71.0743802% 66.0377358%}
-.a.a382{background-position:85.1239669% 66.0377358%}
-.a.a402{background-position:99.1735537% 66.0377358%}
-.a.a410{background-position:0.8264463% 98.1132075%}
-.a.a454{background-position:14.8760331% 98.1132075%}
-.a.a469{background-position:28.9256198% 98.1132075%}
-.a.a488{background-position:42.9752066% 98.1132075%}
-.a.a523{background-position:57.0247934% 98.1132075%}
-.a.a527{background-position:71.0743802% 98.1132075%}
-.a.a533{background-position:85.1239669% 98.1132075%}
-.a.a594{background-position:99.1735537% 98.1132075%}
+.a.a149,.a.a150,.a.a151,.a.a156,.a.a172,.a.a180,.a.a188,.a.a197,.a.a243,.a.a246,.a.a251,.a.a257,.a.a290,.a.a293,.a.a294,.a.a295,.a.a296,.a.a297,.a.a330,.a.a338,.a.a339,.a.a380,.a.a382,.a.a402,.a.a410,.a.a454,.a.a469,.a.a488,.a.a523,.a.a527,.a.a533,.a.a594,.a.a599,.a.a600,.a.a601{background-image:url("img/icons-45-1.webp");background-size:906.666667% 566.666667%}
+.a.a149{background-position:0.8264463% 1.4285714%}
+.a.a150{background-position:14.8760331% 1.4285714%}
+.a.a151{background-position:28.9256198% 1.4285714%}
+.a.a156{background-position:42.9752066% 1.4285714%}
+.a.a172{background-position:57.0247934% 1.4285714%}
+.a.a180{background-position:71.0743802% 1.4285714%}
+.a.a188{background-position:85.1239669% 1.4285714%}
+.a.a197{background-position:99.1735537% 1.4285714%}
+.a.a243{background-position:0.8264463% 25.7142857%}
+.a.a246{background-position:14.8760331% 25.7142857%}
+.a.a251{background-position:28.9256198% 25.7142857%}
+.a.a257{background-position:42.9752066% 25.7142857%}
+.a.a290{background-position:57.0247934% 25.7142857%}
+.a.a293{background-position:71.0743802% 25.7142857%}
+.a.a294{background-position:85.1239669% 25.7142857%}
+.a.a295{background-position:99.1735537% 25.7142857%}
+.a.a296{background-position:0.8264463% 50.0000000%}
+.a.a297{background-position:14.8760331% 50.0000000%}
+.a.a330{background-position:28.9256198% 50.0000000%}
+.a.a338{background-position:42.9752066% 50.0000000%}
+.a.a339{background-position:57.0247934% 50.0000000%}
+.a.a380{background-position:71.0743802% 50.0000000%}
+.a.a382{background-position:85.1239669% 50.0000000%}
+.a.a402{background-position:99.1735537% 50.0000000%}
+.a.a410{background-position:0.8264463% 74.2857143%}
+.a.a454{background-position:14.8760331% 74.2857143%}
+.a.a469{background-position:28.9256198% 74.2857143%}
+.a.a488{background-position:42.9752066% 74.2857143%}
+.a.a523{background-position:57.0247934% 74.2857143%}
+.a.a527{background-position:71.0743802% 74.2857143%}
+.a.a533{background-position:85.1239669% 74.2857143%}
+.a.a594{background-position:99.1735537% 74.2857143%}
+.a.a599{background-position:0.8264463% 98.5714286%}
+.a.a600{background-position:14.8760331% 98.5714286%}
+.a.a601{background-position:28.9256198% 98.5714286%}
 .clipTimes{
   grid-column:1/-1;min-width:0;display:flex;align-items:center;flex-wrap:wrap;
   gap:8px;margin-top:3px;padding-top:10px;border-top:1px solid #354354;
@@ -4660,8 +4886,10 @@ body:has(.pitch:target,.pitch>.pitchAlias:target,.quizChoices a:target) :is(head
 :is(:is(body:not(.book),.chapter):has(.F[id$="view-evillidan"] :target),:is(body:not(.book),.chapter):has(.F[id$="view-evillidan"].initial):not(:has(.F :target))) .flag a:first-of-type{display:none}:is(:is(body:not(.book),.chapter):has(.F[id$="view-evillidan"] :target),:is(body:not(.book),.chapter):has(.F[id$="view-evillidan"].initial):not(:has(.F :target))) .flag .on-evillidan{display:block}
 :is(:is(body:not(.book),.chapter):has(.F[id$="view-grubby"] :target),:is(body:not(.book),.chapter):has(.F[id$="view-grubby"].initial):not(:has(.F :target))) .flag a:first-of-type{display:none}:is(:is(body:not(.book),.chapter):has(.F[id$="view-grubby"] :target),:is(body:not(.book),.chapter):has(.F[id$="view-grubby"].initial):not(:has(.F :target))) .flag .on-grubby{display:block}
 :is(:is(body:not(.book),.chapter):has(.F[id$="view-kari"] :target),:is(body:not(.book),.chapter):has(.F[id$="view-kari"].initial):not(:has(.F :target))) .flag a:first-of-type{display:none}:is(:is(body:not(.book),.chapter):has(.F[id$="view-kari"] :target),:is(body:not(.book),.chapter):has(.F[id$="view-kari"].initial):not(:has(.F :target))) .flag .on-kari{display:block}
+:is(:is(body:not(.book),.chapter):has(.F[id$="view-kiezel"] :target),:is(body:not(.book),.chapter):has(.F[id$="view-kiezel"].initial):not(:has(.F :target))) .flag a:first-of-type{display:none}:is(:is(body:not(.book),.chapter):has(.F[id$="view-kiezel"] :target),:is(body:not(.book),.chapter):has(.F[id$="view-kiezel"].initial):not(:has(.F :target))) .flag .on-kiezel{display:block}
 :is(:is(body:not(.book),.chapter):has(.F[id$="view-lawliet"] :target),:is(body:not(.book),.chapter):has(.F[id$="view-lawliet"].initial):not(:has(.F :target))) .flag a:first-of-type{display:none}:is(:is(body:not(.book),.chapter):has(.F[id$="view-lawliet"] :target),:is(body:not(.book),.chapter):has(.F[id$="view-lawliet"].initial):not(:has(.F :target))) .flag .on-lawliet{display:block}
 :is(:is(body:not(.book),.chapter):has(.F[id$="view-maras"] :target),:is(body:not(.book),.chapter):has(.F[id$="view-maras"].initial):not(:has(.F :target))) .flag a:first-of-type{display:none}:is(:is(body:not(.book),.chapter):has(.F[id$="view-maras"] :target),:is(body:not(.book),.chapter):has(.F[id$="view-maras"].initial):not(:has(.F :target))) .flag .on-maras{display:block}
+:is(:is(body:not(.book),.chapter):has(.F[id$="view-mavericklotus"] :target),:is(body:not(.book),.chapter):has(.F[id$="view-mavericklotus"].initial):not(:has(.F :target))) .flag a:first-of-type{display:none}:is(:is(body:not(.book),.chapter):has(.F[id$="view-mavericklotus"] :target),:is(body:not(.book),.chapter):has(.F[id$="view-mavericklotus"].initial):not(:has(.F :target))) .flag .on-mavericklotus{display:block}
 :is(:is(body:not(.book),.chapter):has(.F[id$="view-neo"] :target),:is(body:not(.book),.chapter):has(.F[id$="view-neo"].initial):not(:has(.F :target))) .flag a:first-of-type{display:none}:is(:is(body:not(.book),.chapter):has(.F[id$="view-neo"] :target),:is(body:not(.book),.chapter):has(.F[id$="view-neo"].initial):not(:has(.F :target))) .flag .on-neo{display:block}
 :is(:is(body:not(.book),.chapter):has(.F[id$="view-saul"] :target),:is(body:not(.book),.chapter):has(.F[id$="view-saul"].initial):not(:has(.F :target))) .flag a:first-of-type{display:none}:is(:is(body:not(.book),.chapter):has(.F[id$="view-saul"] :target),:is(body:not(.book),.chapter):has(.F[id$="view-saul"].initial):not(:has(.F :target))) .flag .on-saul{display:block}
 :is(:is(body:not(.book),.chapter):has(.F[id$="view-saveorcas"] :target),:is(body:not(.book),.chapter):has(.F[id$="view-saveorcas"].initial):not(:has(.F :target))) .flag a:first-of-type{display:none}:is(:is(body:not(.book),.chapter):has(.F[id$="view-saveorcas"] :target),:is(body:not(.book),.chapter):has(.F[id$="view-saveorcas"].initial):not(:has(.F :target))) .flag .on-saveorcas{display:block}
@@ -4689,8 +4917,10 @@ body:has(.pitch:target,.pitch>.pitchAlias:target,.quizChoices a:target) :is(head
 .book .chapter:has(.F[id$="view-evillidan"]:not(.initial) :target)~footer .returns .return-evillidan{display:flex}
 .book .chapter:has(.F[id$="view-grubby"]:not(.initial) :target)~footer .returns .return-grubby{display:flex}
 .book .chapter:has(.F[id$="view-kari"]:not(.initial) :target)~footer .returns .return-kari{display:flex}
+.book .chapter:has(.F[id$="view-kiezel"]:not(.initial) :target)~footer .returns .return-kiezel{display:flex}
 .book .chapter:has(.F[id$="view-lawliet"]:not(.initial) :target)~footer .returns .return-lawliet{display:flex}
 .book .chapter:has(.F[id$="view-maras"]:not(.initial) :target)~footer .returns .return-maras{display:flex}
+.book .chapter:has(.F[id$="view-mavericklotus"]:not(.initial) :target)~footer .returns .return-mavericklotus{display:flex}
 .book .chapter:has(.F[id$="view-neo"]:not(.initial) :target)~footer .returns .return-neo{display:flex}
 .book .chapter:has(.F[id$="view-remo"]:not(.initial) :target)~footer .returns .return-remo{display:flex}
 .book .chapter:has(.F[id$="view-saul"]:not(.initial) :target)~footer .returns .return-saul{display:flex}
