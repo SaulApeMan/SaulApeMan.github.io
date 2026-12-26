@@ -939,25 +939,74 @@ body:has(.pitch:target,.quizChoices a:target) :is(header,.hero,footer,.proposals
 .quizBody{margin-top:19px;border-top:1px solid #495568;padding-top:18px;position:relative}
 .quizBody:before{content:"";position:absolute;left:calc(50% - 3px);top:-4px;width:7px;height:7px;
   transform:rotate(45deg);background:linear-gradient(135deg,#fff1ad,#bd8037);box-shadow:0 0 0 3px #111c2a}
-.quizBody p{margin:0;color:#ffe5af;font-size:17px;font-weight:650;line-height:1.45;text-wrap:pretty}
+.quizBody p{margin:0;color:#ffe5af;font-size:17px;font-weight:650;line-height:1.45;text-wrap:balance}
+.quizAside{display:block;color:#bbcce1;font-size:14px;line-height:1.45;margin:5px 0 16px;font-style:italic;text-wrap:balance}
+/* Align the rank and player columns with the original player strips. */
+.quizRanking{
+  padding:3px;background:#1a110c;border:1px solid #a68a62;border-radius:4px;
+  box-shadow:inset 0 0 0 1px #46311c,0 3px 10px #02050873
+}
+.quizRanking>span{
+  display:grid;grid-template-columns:minmax(50px,1fr) minmax(140px,2fr);
+  align-items:center;justify-items:center
+}
+.quizRanking .rankHead{
+  min-height:32px;background:#301813;color:#e3b18d;border-bottom:1px solid #94643f;
+  font-size:14px;line-height:1.25;font-weight:600
+}
+.rankHead span+span{width:140px;padding-left:8px}
+.quizRanking .rankRow{min-height:46px;background:#422710}
+.quizRanking .rankRow:nth-child(3){background:#2c1c06}
+.rankRow b{font-size:17px;color:#ffca0a;font-weight:700;font-variant-numeric:tabular-nums}
+.rankRow i{
+  width:140px;height:40px;
+  background:url("img/elo-top-three.png") -247px -127px/424px 292px no-repeat
+}
+.rankRow:nth-child(3) i{background-position-y:-187px}
+.rankRow:nth-child(4) i{background-position-y:-247px}
 .quizChoices{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:17px 0 13px}
-.quizChoices a{display:grid;place-items:center;min-height:54px;border:1px solid #5587af;border-radius:4px;
+.quizChoices a{display:grid;place-items:center;position:relative;isolation:isolate;overflow:hidden;min-height:54px;border:1px solid #5587af;border-radius:4px;
   background:linear-gradient(#204569,#142f4b);box-shadow:inset 0 0 0 2px #101e2d,inset 0 3px 1px #7294b480,0 2px 6px #0005;
   color:#f1f8ff;text-decoration:none;text-shadow:0 2px 3px #060f19;font:700 26px/1 var(--serif);font-variant-numeric:lining-nums tabular-nums}
+.quizChoices a::before,.quizChoices a::after{
+  content:"";position:absolute;z-index:-1;inset:30% -10%;pointer-events:none;
+  transform:rotate(-13deg);border-top:1px solid #8cc8ee66;border-radius:50%
+}
+.quizChoices a::after{transform:rotate(11deg);border-top:0;border-bottom:1px solid #a3d8ff5c}
+.quizChoices a:nth-child(even)::before{transform:scaleX(-1) rotate(-17deg)}
+.quizChoices a:nth-child(even)::after{transform:scaleX(-1) rotate(14deg)}
+.quizChoices a:nth-child(2),.quizChoices a:nth-child(3){font-style:italic}
 .quizChoices a:is(:hover,:focus-visible){color:#fff3c9;border-color:#efc470;background:linear-gradient(#305980,#1b3c58)}
 .quizChoices a:target{color:#ffdcce;border-color:#ff996d;background:linear-gradient(#6f3527,#401d19);box-shadow:inset 0 0 0 2px #211514}
 .quizResult{display:grid;align-items:center;text-align:center;line-height:1.4;font-size:15px;color:#b9c9de}
 .quizResult>*{grid-area:1/1}
-.quizResult span{font-style:italic}
+.quizResult span{font-size:14px}
 .quizResult strong{color:#ffb8a0;visibility:hidden}
 .quizChoices:has(a:target)+.quizResult span{visibility:hidden}
 .quizChoices:has(a:target)+.quizResult strong{visibility:visible}
+@media(max-width:544px){
+  .quizRanking .rankHead{min-height:28px;font-size:13px}
+  .quizRanking .rankRow{min-height:41px}
+  .quizAside{margin:4px 0 12px;font-size:13px}
+}
 @media(max-width:500px),(max-height:460px){
   .quizBody{margin-top:14px;padding-top:14px}
   .quizBody p{font-size:15px}
   .quizChoices{gap:7px;margin:12px 0 10px}
   .quizChoices a{min-height:46px;font-size:22px}
   .quizResult{font-size:14px}
+}
+@media(max-width:365px),(max-height:610px){
+  .pitch:has(.quizBody):is(:target,:has(.quizChoices a:target)){padding-block:11px}
+  .pitchCard:has(.quizBody){padding:17px 15px}
+  .pitchCard:has(.quizBody) .pitchIntro{gap:14px;padding-right:20px}
+  .pitchCard:has(.quizBody) .pitchIntro strong{font-size:10px;letter-spacing:.8px}
+  .pitchCard:has(.quizBody) .pitchIntro h2{font-size:17px;margin-top:3px}
+  .pitchCard:has(.quizBody) .pitchRaider{width:45px;height:45px}
+  .pitchCard:has(.quizBody) .pitchPillage{width:22px;height:22px}
+  .quizBody{margin-top:12px;padding-top:11px}
+  .quizAside{margin-bottom:10px}
+  .quizResult,.quizResult span{font-size:13px}
 }
 .pitchClose{position:absolute;right:8px;top:8px;width:40px;height:40px;display:grid;place-items:center;color:#a6bad1;border-radius:3px}
 .pitchClose svg{height:17px;width:17px}
@@ -4459,6 +4508,30 @@ body:has(.pitch:target,.quizChoices a:target) :is(header,.hero,footer,.proposals
 .a.a523{background-position:57.0247934% 98.1132075%}
 .a.a527{background-position:71.0743802% 98.1132075%}
 .a.a533{background-position:85.1239669% 98.1132075%}
+.clipTimes{
+  grid-column:1/-1;min-width:0;display:flex;align-items:center;flex-wrap:wrap;
+  gap:8px;margin-top:3px;padding-top:10px;border-top:1px solid #354354;
+}
+.M>.clipTimes{margin:0 10px 14px 30px;padding:0;border:0}
+.clipTimes .clipLink{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  min-height:38px;max-width:100%;padding:6px 11px;background:#0b1522;
+  border:1px solid #425974;border-radius:4px;color:#8fd7ff;
+  font-size:14px;font-weight:600;line-height:1.2;font-variant-numeric:tabular-nums;
+  text-decoration:none;white-space:nowrap;
+}
+.clipLink span{color:#eaf3ff}
+.clipLink i{display:grid;place-items:center;flex:none;width:22px;height:15px;background:#ff0033;border-radius:5px}
+.clipLink i::before{content:"";margin-left:2px;border-left:7px solid white;border-block:4px solid transparent}
+.clipLink::after{content:"↗";font-size:14px;font-weight:400;color:#a6bad1}
+.clipTimes .clipLink:is(:hover,:focus-visible){color:#fff;background:#15334a;border-color:#56c5ff}
+.clipLink:focus-visible{outline:2px solid #86ddff;outline-offset:2px}
+@media(max-width:640px),(pointer:coarse){
+  .clipTimes{gap:6px}
+  .clipTimes .clipLink{min-height:44px;padding-inline:8px;gap:6px}
+  .M>.clipTimes{margin:0 0 12px}
+}
+
 /* language links */
 :is(:is(body:not(.book),.chapter):has(.F[id$="view-twoface"] :target),:is(body:not(.book),.chapter):has(.F[id$="view-twoface"].initial):not(:has(.F :target))) .flag a:first-of-type{display:none}:is(:is(body:not(.book),.chapter):has(.F[id$="view-twoface"] :target),:is(body:not(.book),.chapter):has(.F[id$="view-twoface"].initial):not(:has(.F :target))) .flag .on-twoface{display:block}
 :is(:is(body:not(.book),.chapter):has(.F[id$="view-carson"] :target),:is(body:not(.book),.chapter):has(.F[id$="view-carson"].initial):not(:has(.F :target))) .flag a:first-of-type{display:none}:is(:is(body:not(.book),.chapter):has(.F[id$="view-carson"] :target),:is(body:not(.book),.chapter):has(.F[id$="view-carson"].initial):not(:has(.F :target))) .flag .on-carson{display:block}
