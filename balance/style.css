@@ -844,6 +844,9 @@ footer a[class^="return-"]{display:none}
 .groupMenu .r-fans .O{text-align:center;gap:2px}
 .groupMenu .r-fans .Q:has(.face-uddiscord) .O{max-width:100%;padding-inline:1px;grid-template-columns:minmax(0,1fr)}
 .groupMenu .r-fans .O strong{font-size:clamp(12px,1.35vw,15px);letter-spacing:-.25px}
+@media(min-width:921px){
+  .groupMenu .r-fans .Q:has(.face-uddiscord) .O strong{font-size:clamp(12px,1.27vw,15px)}
+}
 @media(max-width:920px){
   .groupMenu .ribbon.r-fans{grid-template-columns:repeat(3,minmax(0,1fr))}
   .groupMenu .ribbon.r-fans>.Q:nth-child(3n+1):before{display:none}
@@ -859,16 +862,19 @@ footer a[class^="return-"]{display:none}
   .groupMenu .r-fans .O strong{font-size:11.5px}
   .groupMenu .r-fans .Q.pick strong{font-size:11.5px;line-height:1.2}
 }
-/* A marked name identifies the advisor without covering either portrait or count. */
-.groupMenu .O strong:has(>.advisorBadge){display:flex;align-items:center;gap:6px}
-.groupMenu .advisorBadge{
-  flex:none;width:24px;height:24px;margin-block:-3px;border-radius:2px;background-color:#131812;
+/* Keep the advisor on the portrait, independent of the name's line breaks. */
+.groupMenu .P .advisorBadge{
+  position:absolute;left:calc(100% - 5px);bottom:0;width:22px;height:22px;
+  border-radius:2px;background-color:#131812;
   box-shadow:0 0 0 1px #e1b665,0 0 0 2px #19140e,0 2px 6px #0009
 }
-.groupMenu .Q:is(:hover,:focus-visible) .advisorBadge{box-shadow:0 0 0 1px #ffda84,0 0 8px #f4bc5480}
+.groupMenu .Q:is(:hover,:focus-visible) .advisorBadge{box-shadow:0 0 0 1px #ffda84,0 0 0 2px #19140e,0 0 8px #f4bc5480}
 @media(max-width:1219px){
-  .groupMenu .O strong:has(>.advisorBadge){justify-content:center;gap:5px}
-  .groupMenu .advisorBadge{width:20px;height:20px;margin-block:-1px}
+  .groupMenu .P .advisorBadge{width:20px;height:20px}
+}
+@media(max-width:420px){
+  /* The count sits at the lower right on phones. */
+  .groupMenu .P .advisorBadge{top:-3px;bottom:auto;width:18px;height:18px}
 }
 .sharePoint{display:block;height:0;scroll-margin-top:inherit}
 .pitchAlias{position:absolute;inset:0 auto auto 0;width:1px;height:1px;pointer-events:none}
