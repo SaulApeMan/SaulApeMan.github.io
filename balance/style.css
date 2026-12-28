@@ -711,7 +711,6 @@ footer a[class^="return-"]{display:none}
   background:linear-gradient(180deg,#131e2d,#111b29);border-bottom:1px solid #394451;position:relative;
   scroll-margin-top:clamp(64px,14vh,130px);isolation:isolate
 }
-.groupMenu svg{height:20px;width:20px;stroke-width:1.75}
 .groupMenu .shortLabel,.groupMenu .T{display:none}
 .groupMenu .Q,.groupMenu .opt{align-items:center;color:#cad6e5;min-width:0;display:flex;position:relative}
 .groupMenu .Q{line-height:1.23;gap:9px}
@@ -752,23 +751,31 @@ footer a[class^="return-"]{display:none}
 }
 .categories:before,.categories:after{content:"";height:1px;flex:1;align-self:center;max-width:163px;margin-inline:14px;background:linear-gradient(90deg,transparent,#ba95566b)}
 .categories:after{transform:rotate(180deg)}
-.categories .opt{gap:11px;color:#c3d1e4;justify-content:center;min-height:53px;flex:0 1 229px;font-size:15px;font-weight:600;white-space:nowrap}
-.categories .opt svg{color:#95abc4}
-.categories .legacyCrest{width:24px;height:24px;background-size:contain;border-radius:50%}
+.categories .opt{gap:8px;color:#c3d1e4;justify-content:center;min-height:53px;flex:0 1 244px;font-size:15px;font-weight:600;white-space:nowrap}
+.categories .tabArt{display:block;flex:none;width:32px;height:32px;background:center/contain no-repeat;filter:drop-shadow(0 2px 2px #030814c9)}
+.categories .tab-creators{background-image:url("img/tab-creators.webp")}
+.categories .tab-pros{background-image:url("img/tab-pros.webp")}
+.categories .tab-fans{background-image:url("img/tab-fans.webp")}
 .categories .opt b{font:650 13px/21px "Segoe UI",sans-serif;border:1px solid #354354;min-width:29px;padding:0 7px;border-radius:16px;background:#15202e;color:#b7c8dc;text-align:center;font-variant-numeric:tabular-nums}
 .categories .opt[aria-current]{color:#ffebc1;background:linear-gradient(0deg,#9b68252e,transparent 105%);box-shadow:inset 0 -2px #d3a657}
 .categories .opt[aria-current]:after{content:"";position:absolute;left:calc(50% - 3px);bottom:-3px;width:6px;aspect-ratio:1;transform:rotate(45deg);background:#ffdf91;box-shadow:0 0 8px #fabc4873}
 .categories .opt[aria-current] b{background:#332a21;border-color:#967340aa;color:#f8d695}
-.categories .opt[aria-current] svg{color:#f5ce85}
+.categories .opt:is([aria-current],:hover,:focus-visible) .tabArt{filter:drop-shadow(0 1px 5px #f4ba4e59)}
 
 .groupMenu .r-creators>.Q{flex:1 1 auto;padding-inline:5px}
 .groupMenu a{touch-action:manipulation}
-.groupMenu .Q:not([aria-current]):hover .c{border-color:#b3d9ed}
+.groupMenu .r-creators>.Q.filmed{padding:0;gap:0;align-items:stretch}
+.groupMenu .r-creators>.filmed>.Q{flex:1;justify-content:center;flex-direction:inherit;gap:7px;padding:8px 36px 8px 6px}
+.groupMenu .watchFilm{position:absolute;right:2px;top:50%;transform:translateY(-50%);width:32px;height:38px;display:grid;place-items:center;border-radius:6px}
+.groupMenu .watchFilm i{box-shadow:0 0 0 1px #0f1b30,0 1px 4px #010817ab}
+.groupMenu .watchFilm:is(:hover,:focus-visible) i{filter:brightness(1.15);box-shadow:0 0 0 1px white,0 0 10px #fc344955}
+.groupMenu .watchFilm:focus-visible{outline:2px solid #a2edff;outline-offset:-1px}
+.groupMenu a.Q:not([aria-current]):hover .c{border-color:#b3d9ed}
 .groupMenu .Q.patron:hover{box-shadow:inset 0 0 0 1px #ffdb82,inset 0 0 20px #ffc56524}
 .groupMenu .Q.patron small{color:#e8d4af}
 .groupMenu .Q.patron[aria-current] small{color:#d8e6f4}
 .groupMenu .r-fans{flex-wrap:wrap}
-.groupMenu .ribbon>.Q:focus-visible,.groupMenu .opt:focus-visible{outline:2px solid #a2edff;outline-offset:-4px}
+.groupMenu .ribbon .Q:focus-visible,.groupMenu .opt:focus-visible{outline:2px solid #a2edff;outline-offset:-4px}
 .groupMenu .T{
   position:absolute;bottom:-3px;left:calc(100% - 11px);padding-inline:4px;
   width:max-content;white-space:nowrap;overflow-wrap:normal;word-break:normal;
@@ -786,6 +793,9 @@ footer a[class^="return-"]{display:none}
 @media(max-width:1110px){
   .groupMenu>.wrap{width:min(100%,1000px)}
   .groupMenu .r-creators>.Q{flex:1;flex-direction:column;min-height:83px;gap:7px;padding:9px 1px 8px}
+  .groupMenu .r-creators>.filmed>.Q{padding:9px 1px 8px}
+  .groupMenu .watchFilm{right:calc(50% + 6px);top:1px;transform:none;width:32px;height:29px}
+  .groupMenu .watchFilm i{width:20px;height:14px}
   .groupMenu .r-creators .O{text-align:center}
   .groupMenu .r-creators .O strong{font-size:clamp(12px,1.58vw,14px)}
   .groupMenu .r-creators .O small{display:none}
@@ -808,6 +818,7 @@ footer a[class^="return-"]{display:none}
   .groupMenu .r-creators>.Q:nth-child(4n+1):before{display:none}
   .groupMenu .r-creators>.Q{min-height:73px;gap:6px;padding:8px 1px 7px}
   .groupMenu .r-creators .O strong{font-size:clamp(12.5px,3.45vw,14px)}
+  .groupMenu .r-creators>.filmed>.Q{padding:8px 1px 7px;gap:6px}
   .groupMenu .r-creators .c{width:35px;height:35px}
   .groupMenu .ribbon.r-pros>.Q{min-width:145px;max-width:180px;min-height:72px}
   .groupMenu .r-pros .c{width:39px;height:39px}
@@ -815,7 +826,7 @@ footer a[class^="return-"]{display:none}
 @media(max-width:600px){
   .categories .opt{min-height:49px;gap:6px;font-size:13px}
   .categories .opt b{min-width:26px;padding-inline:5px;line-height:18px;font-size:12px}
-  .categories .opt svg{width:18px;height:18px}
+  .categories .tabArt{width:26px;height:26px}
   .groupMenu .ribbon.r-fans>.Q{flex:1 0 31%;flex-direction:column;gap:6px;min-height:94px;padding-inline:2px}
   .groupMenu .r-fans .O{text-align:center;gap:2px}
   .groupMenu .r-fans .O strong{font-size:clamp(13px,3.5vw,15px)}
@@ -824,7 +835,7 @@ footer a[class^="return-"]{display:none}
 }
 @media(max-width:495px){
   .categories .opt{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:auto auto;gap:4px 6px;align-content:center;min-height:61px}
-  .categories .opt svg{justify-self:end}
+  .categories .tabArt{justify-self:end}
   .categories .opt b{grid-area:1/2;justify-self:start}
   .categories .opt span{grid-row:2;grid-column:1/-1;text-align:center}
   .groupMenu .T{padding-inline:3px}
@@ -1180,7 +1191,26 @@ body:has(.pitch:target,.pitch>.pitchAlias:target,.quizChoices a:target) :is(head
 .J .choices .azBack:hover{background:#1b3c58}
 
 /* Keep the title's existing type scale. Make the five insignia the focal point. */
+.hero .medal .b.neutral{background-image:url("img/tavern-crest.png")}
 .bar{position:relative}
+.bar .siteHome{
+  display:inline-flex;align-items:center;justify-content:center;flex:none;gap:10px;
+  min-height:44px;margin-right:clamp(12px,1.7vw,23px);border-radius:3px;
+  font:700 20px/1 var(--serif);color:#ffebc4
+}
+.siteHome:before{content:"";width:37px;height:37px;background:center/contain no-repeat url("img/makrura.png")}
+.bar .siteHome:hover,.bar .siteHome:focus-visible{color:white}
+.siteHome:is(:hover,:focus-visible):before{filter:brightness(1.13) drop-shadow(0 0 5px #f4ba4e59)}
+.bar .siteHome + nav{margin-right:auto}
+@media(max-width:870px){
+  .bar .siteHome{width:44px;margin-right:4px}
+  .siteHome span{display:none}
+  .siteHome:before{width:34px;height:34px}
+}
+@media(max-width:600px){
+  .bar .siteHome{margin-left:-6px;margin-right:1px}
+  .siteHome:before{width:30px;height:30px}
+}
 .bar nav + .languages{border-left:0;padding-left:0}
 .languages{display:flex;align-items:center;gap:2px;border-left:1px solid #8494ae40;padding-left:13px}
 .flag{position:relative;display:grid;place-items:center;flex:none;width:38px;height:42px}
@@ -4875,8 +4905,8 @@ body:has(.pitch:target,.pitch>.pitchAlias:target,.quizChoices a:target) :is(head
   text-decoration:none;white-space:nowrap;
 }
 .clipLink span{color:#eaf3ff}
-.clipLink i{display:grid;place-items:center;flex:none;width:22px;height:15px;background:#ff0033;border-radius:5px}
-.clipLink i::before{content:"";margin-left:2px;border-left:7px solid white;border-block:4px solid transparent}
+.clipLink i,.watchFilm i{display:grid;place-items:center;flex:none;width:22px;height:15px;background:#ff0033;border-radius:5px}
+.clipLink i::before,.watchFilm i::before{content:"";margin-left:2px;border-left:7px solid white;border-block:4px solid transparent}
 .clipLink::after{content:"↗";font-size:14px;font-weight:400;color:#a6bad1}
 .clipTimes .clipLink:is(:hover,:focus-visible){color:#fff;background:#15334a;border-color:#56c5ff}
 .clipLink:focus-visible{outline:2px solid #86ddff;outline-offset:2px}
